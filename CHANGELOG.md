@@ -5,6 +5,17 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/),
 and this project adheres to [Semantic Versioning](https://semver.org/).
 
+## [1.0.5] - 2026-12-01
+
+**The README now explains how to install Writ from claude.ai and the Claude desktop app.** ([PR #90](https://github.com/sellke/writ/pull/90))
+
+### Fixed
+- **Installing from the Claude app.** People who added Writ under Customize → Connectors got "Couldn't register with writ's sign-in service", because Claude tried to sign in to Writ as if it were a server. The README now gives the right steps: Customize → Plugins → Add → Add marketplace → `sellke/writ`. It also says how to remove the connector, including that on Team and Enterprise plans an Owner does it in Organization settings → Connectors.
+- Nothing in the installed skills changed. If you already have Writ, updating changes nothing you use.
+
+### Internal
+- The repository's committed Claude Code settings now hold only the rules everyone shares. ([PR #89](https://github.com/sellke/writ/pull/89))
+
 ## [1.0.4] - 2026-11-25
 
 **Writ retitles its session as the work moves on, so the title always names the step the session is on now.** ([PR #87](https://github.com/sellke/writ/pull/87))
