@@ -56,7 +56,7 @@ In Codex, type `$writ` in place of `/writ`. Under the Claude Code plugin the nam
 
 ## Install
 
-### Claude Code (terminal and desktop)
+### Claude Code (terminal, or the desktop app's Code tab)
 
 ```bash
 claude plugin marketplace add sellke/writ
@@ -65,6 +65,16 @@ claude plugin marketplace add sellke/writ
 ```bash
 claude plugin install writ@writ
 ```
+
+### Claude app (claude.ai and the desktop app)
+
+1. Open **Customize → Plugins**.
+2. Choose **Add → Add marketplace** and enter `sellke/writ`.
+3. Select Writ in that marketplace and add it.
+
+Type `writ` in the `/` menu to find the skills. Plugins added here also reach Claude Code sessions signed in to the same account, the next time a session starts.
+
+Writ is a plugin, not a connector. Do not add it under **Customize → Connectors**: Claude will try to sign in to it and fail with "Couldn't register with writ's sign-in service". If that happened, remove the connector (on a Team or Enterprise plan, an Owner deletes it in **Organization settings → Connectors**), then follow the steps above. On those plans an Owner may also need to allow members to add marketplaces.
 
 ### Cursor, Codex CLI, and the ChatGPT desktop app
 
