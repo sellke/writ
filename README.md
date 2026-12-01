@@ -66,6 +66,16 @@ claude plugin marketplace add sellke/writ
 claude plugin install writ@writ
 ```
 
+### Claude app (claude.ai and the desktop app)
+
+1. Open **Customize → Plugins**.
+2. Choose **Add → Add marketplace** and enter `sellke/writ`.
+3. Select Writ in that marketplace and add it.
+
+The skills then appear in the `/` menu as `writ:writ`, `writ:writ-build`, and so on. Plugins added here also appear in the desktop app's Code tab when you are signed in to the same account.
+
+Writ is a plugin, not a connector. Do not add it under **Customize → Connectors**: Claude will try to sign in to it and fail with "Couldn't register with writ's sign-in service". If that happened, remove the connector and follow the steps above. On a Team or Enterprise plan, an Owner may need to allow members to add marketplaces.
+
 ### Cursor, Codex CLI, and the ChatGPT desktop app
 
 From your project's root:
