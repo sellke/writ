@@ -16,6 +16,8 @@ Rules:
                 written in a skill exists
   plain         no platform tool name appears in a skill (skills say what must
                 happen, never which tool does it)
+  agree         "agree" takes a direct object in skills and the README: no
+                "agree on", "agree to", "agree with", or "agreed-on"
   manifest      the three plugin manifests carry name `writ` and the version in
                 VERSION; the three marketplace files point at plugins/writ
   readme        README.md names every skill
@@ -38,6 +40,16 @@ PLATFORM_TERMS = (
     "EnterPlanMode", "ExitPlanMode", "Task(", "Plan Mode", "Agent Mode",
     "run_in_background", "/compact", "CLAUDE_PLUGIN_ROOT", "CURSOR_PLUGIN_ROOT",
 )
+# "agree" followed by a preposition. Writ writes "agree the spec", "the agreed spec".
+AGREE_PREPOSITION = re.compile(r"\bagree(?:d|s|ing)?[ -](?:on|to|upon|with)\b", re.IGNORECASE)
+
+
+def agree_findings(text: str, where: str) -> List[Tuple[str, str]]:
+    return [("agree", "%s:%d uses %r; give agree a direct object"
+             % (where, text.count("\n", 0, m.start()) + 1, m.group(0)))
+            for m in AGREE_PREPOSITION.finditer(text)]
+
+
 PLUGIN_MANIFESTS = (
     PLUGIN / "plugin.json",
     PLUGIN / ".claude-plugin" / "plugin.json",
@@ -120,6 +132,7 @@ def check_skill(skill: Path, names: List[str]) -> List[Tuple[str, str]]:
         for term in PLATFORM_TERMS:
             if term in body:
                 found.append(("plain", "%s uses the platform term %r" % (where, term)))
+        found.extend(agree_findings(body, where))
     return found
 
 
@@ -159,7 +172,7 @@ def check_readme(root: Path, names: List[str]) -> List[Tuple[str, str]]:
         return [("readme", "README.md is missing")]
     words = set(re.findall(r"writ(?:-[a-z0-9]+)*", text))
     return [("readme", "README.md never mentions %s" % name)
-            for name in names if name not in words]
+            for name in names if name not in words] + agree_findings(text, "README.md")
 
 
 def run(root: Path) -> List[Tuple[str, str]]:
