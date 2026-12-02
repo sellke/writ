@@ -5,6 +5,18 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/),
 and this project adheres to [Semantic Versioning](https://semver.org/).
 
+## [1.0.6] - 2026-12-02
+
+**Writ now writes "agree the spec" and "the agreed spec" everywhere, never "agree on", "agree to", or "agreed-on".** ([PR #92](https://github.com/sellke/writ/pull/92))
+
+### Changed
+- **Wording in every skill.** Skills, help text, and the README give "agree" a direct object. The tagline now reads "Agree what to build", so marketplace listings show the new wording after you update.
+- **A new writing rule.** Every skill reads it first, so text Writ writes for you follows it too.
+- Nothing about how the skills work changed.
+
+### Internal
+- `check.py` fails when a skill or the README uses "agree" with "on", "to", or "with". `AGENTS.md` states the rule for anyone editing skills.
+
 ## [1.0.5] - 2026-12-01
 
 **The README now explains how to install Writ from claude.ai and the Claude desktop app.** ([PR #90](https://github.com/sellke/writ/pull/90))
