@@ -4,7 +4,7 @@
 
 ## What this project is
 
-Writ is a way for a product manager and an AI coding agent to work together: agree on what to build, let the model build it, see proof it works. The product is ten plain-language skills. There is no application code and no build step.
+Writ is a way for a product manager and an AI coding agent to work together: agree what to build, let the model build it, see proof it works. The product is ten plain-language skills. There is no application code and no build step.
 
 ## Where things are
 
@@ -21,6 +21,7 @@ Writ is a way for a product manager and an AI coding agent to work together: agr
 
 - A skill says what must happen, never which tool does it. No platform tool names; `check.py` fails on them.
 - Write for a reader who owns the product and does not review code. Plain words, short sentences, reasons over rules.
+- Give "agree" a direct object: "agree the spec", "the agreed spec". Never follow it with "on", "to", or "with", and never write the hyphenated adjective form. The rule is in `rules.md`; `check.py` fails on a skill or the README that breaks it.
 - Frontmatter is `name` and `description` only. The name is the folder name and starts with `writ`.
 - One skill names another by its name or by `../<skill>/SKILL.md`. Shared text goes in `rules.md`, once.
 - Before adding a rule or a check, find the recorded mistake it would have caught. If there is none, leave it out.

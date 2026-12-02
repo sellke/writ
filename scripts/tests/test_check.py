@@ -131,6 +131,25 @@ def test_platform_terms_fail(tree, term):
     assert "plain" in rules(tree)
 
 
+@pytest.mark.parametrize("phrase", ["agree on the scope", "agreed to it", "an agreed-on spec",
+                                    "Agree with it", "agrees upon"])
+def test_agree_with_a_preposition_fails(tree, phrase):
+    skill(tree, "writ-build", "Read `../writ/rules.md` first. Then %s." % phrase)
+    assert "agree" in rules(tree)
+
+
+def test_agree_with_a_direct_object_passes(tree):
+    skill(tree, "writ-build", "Read `../writ/rules.md` first. Agree the spec; build the agreed spec. "
+          "Sources agree. Agreement holds.")
+    assert check.run(tree) == []
+
+
+def test_readme_agree_with_a_preposition_fails(tree):
+    (tree / "README.md").write_text("Use /writ, /writ-build, and /writ-verify. Agree to it.\n",
+                                    encoding="utf-8")
+    assert "README.md:1 uses 'Agree to'" in details(tree)
+
+
 def test_sibling_markdown_files_are_checked_too(tree):
     (tree / "plugins/writ/skills/writ/rules.md").write_text("Use TodoWrite.\n", encoding="utf-8")
     assert "skills/writ/rules.md uses the platform term 'TodoWrite'" in details(tree)
