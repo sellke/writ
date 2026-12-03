@@ -16,8 +16,10 @@ Rules:
                 written in a skill exists
   plain         no platform tool name appears in a skill (skills say what must
                 happen, never which tool does it)
-  agree         "agree" takes a direct object in skills and the README: no
-                "agree on", "agree to", "agree with", or "agreed-on"
+  agree         "agree" takes a direct object in everything that ships or
+                instructs: every file in a skill folder (jev.py included), the
+                plugin manifests, the marketplace files, the README, and
+                AGENTS.md. No "agree on", "agree to", "agree with", or "agreed-on"
   manifest      the three plugin manifests carry name `writ` and the version in
                 VERSION; the three marketplace files point at plugins/writ
   readme        README.md names every skill
@@ -132,7 +134,14 @@ def check_skill(skill: Path, names: List[str]) -> List[Tuple[str, str]]:
         for term in PLATFORM_TERMS:
             if term in body:
                 found.append(("plain", "%s uses the platform term %r" % (where, term)))
-        found.extend(agree_findings(body, where))
+    # The agree rule reads every text file in the folder, not only Markdown:
+    # jev.py and the manifests once said "agree on" while the skills did not.
+    for path in sorted(p for p in skill.rglob("*") if p.is_file()):
+        try:
+            body = path.read_text(encoding="utf-8")
+        except (OSError, UnicodeDecodeError):
+            continue
+        found.extend(agree_findings(body, "%s/%s" % (label, path.relative_to(skill))))
     return found
 
 
@@ -148,6 +157,7 @@ def check_manifests(root: Path) -> List[Tuple[str, str]]:
         except (OSError, ValueError):
             found.append(("manifest", "%s is missing or not JSON" % rel))
             continue
+        found.extend(agree_findings((root / rel).read_text(encoding="utf-8"), str(rel)))
         if data.get("name") != "writ":
             found.append(("manifest", "%s name is %r, not 'writ'" % (rel, data.get("name"))))
         if data.get("version") != version:
@@ -160,6 +170,7 @@ def check_manifests(root: Path) -> List[Tuple[str, str]]:
         except (OSError, ValueError):
             found.append(("manifest", "%s is missing or not JSON" % rel))
             continue
+        found.extend(agree_findings(text, str(rel)))
         if "plugins/writ" not in text:
             found.append(("manifest", "%s does not point at plugins/writ" % rel))
     return found
@@ -175,6 +186,15 @@ def check_readme(root: Path, names: List[str]) -> List[Tuple[str, str]]:
             for name in names if name not in words] + agree_findings(text, "README.md")
 
 
+def check_agents(root: Path) -> List[Tuple[str, str]]:
+    """AGENTS.md instructs every agent that edits Writ, so it follows the agree rule too."""
+    try:
+        text = (root / "AGENTS.md").read_text(encoding="utf-8")
+    except OSError:
+        return []
+    return agree_findings(text, "AGENTS.md")
+
+
 def run(root: Path) -> List[Tuple[str, str]]:
     skills = skill_dirs(root)
     if not skills:
@@ -185,6 +205,7 @@ def run(root: Path) -> List[Tuple[str, str]]:
         found.extend(check_skill(skill, names))
     found.extend(check_manifests(root))
     found.extend(check_readme(root, names))
+    found.extend(check_agents(root))
     return found
 
 
