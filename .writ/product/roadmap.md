@@ -13,7 +13,7 @@ Each bet says what it is, why it should move a measure, how we will know, and it
 - **What:** One product manager who did not build Writ takes a real problem to a shipped change with it.
 - **Why:** Measure 1. The audience is a bet until this happens.
 - **How we will know:** They finish without a developer translating. Every place they were stuck, asked about method, or misread a report is written down and fixed.
-- **State:** not started. 1.0.0 was released on 2026-11-10. Two things seen in the 1.0 runs to watch with this person:
+- **State:** not started; groundwork shipped. 1.0.0 was released on 2026-11-10. 1.0.7 (2026-12-03) fixed three things a first trial showed would stall this person: proof sized to the contract, specs agreed by reacting to a draft, and taste looked at before merge ([specs](../specs/), dated 2026-12-03). Two things seen in the 1.0 runs to watch with this person:
   - Three proofs marked a criterion proved when only part of it was shown. Each time the criterion mixed something a run can check with something only a person can see. `writ-spec` now asks for those as two lines. Whether that is enough is not known.
   - In the ChatGPT desktop app at its low effort setting, `writ-spec` skipped the opening question and went straight to a draft. One sample.
 

@@ -1,6 +1,6 @@
 # Proof sized to the contract
 
-> **Status:** Proved
+> **Status:** Shipped
 > **Agreed:** 2026-12-03 by Adam Sellke (chose the bet on a decision card; criteria written by Claude)
 > **Roadmap:** 2. The first outside product manager (measures 2 and 3)
 

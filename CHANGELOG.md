@@ -5,6 +5,22 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/),
 and this project adheres to [Semantic Versioning](https://semver.org/).
 
+## [1.0.7] - 2026-12-03
+
+**Writ asks less of you and spends less proving small changes, and it no longer merges work you have not looked at.** ([PR #94](https://github.com/sellke/writ/pull/94))
+
+### Changed
+- **Proof sized to the contract.** A verifier now blocks only when an acceptance criterion breaks, something that worked before breaks, or ordinary use can lose data, leak a secret, or open a door. Other edge cases are listed under Not covered instead of sent back for a fix. A fix you would notice counts as a change to the contract, and behaviour nobody asked for is listed under Waiting on you. A build starts at most 3 verifiers in total. On the trial request this cut the cost from $4.12 with 5 verifiers to $1.22 to $1.50 with 1 or 2.
+- **Specs start as a full draft.** `writ-spec` writes the whole contract first and asks at most 3 questions alongside it, each with a recommendation. Lines in the Problem, Outcome, Measure, and Scope that go beyond what you asked for end with `(assumed)`, so you can see what to check. One reply can agree it. Before, it asked one question at a time.
+- **Fewer, batched questions everywhere.** The shared rule every skill reads now says to ask the fewest questions, all at once.
+- **Taste before merge.** When a criterion is marked `Needs a person`, "ship it" opens the pull request, tells you what to look at, and waits. Your answer is recorded in the spec's Decisions, then it merges. When nothing needs you, it goes the whole way without asking.
+
+### Fixed
+- The verifier no longer reads the builder's own notes, and after breaking a test on purpose it checks the files are back as it found them.
+
+### Internal
+- `check.py` applies the "agree" wording rule to `jev.py`, the plugin manifests, the marketplace files, and `AGENTS.md`.
+
 ## [1.0.6] - 2026-12-02
 
 **Writ now writes "agree the spec" and "the agreed spec" everywhere, never "agree on", "agree to", or "agreed-on".** ([PR #92](https://github.com/sellke/writ/pull/92))
