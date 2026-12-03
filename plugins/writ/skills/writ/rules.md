@@ -17,7 +17,7 @@ Everything else is yours: architecture, libraries, file layout, test strategy, t
 
 When running something would answer a question, run it. Do not ask.
 
-When you do ask: one question at a time, your recommendation and the reason first, then what each option costs. Never ask "shall I continue?".
+When you do ask: the fewest questions that settle it, all at once, each with your recommendation and the reason first, then what each option costs. Never ask "shall I continue?".
 
 ## Honest assessment
 

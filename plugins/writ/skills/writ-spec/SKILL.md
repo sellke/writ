@@ -13,15 +13,15 @@ The spec is a contract between the person and whoever builds. It says what and w
 
 1. **Read first.** The request, the product plan, any prototype choice or research it came from, the part of the product it touches, and other specs in progress in the same area. Whatever the record already answers, do not ask.
 
-2. **Talk through what is left,** one question at a time, your recommendation first. Aim at what only the person knows:
+2. **Draft the contract now,** from `spec-template.md` in this folder, and save it as `.writ/specs/<date>-<name>/spec.md` with `Status: Draft`. Do not interview first. Where the draft needs something only the person knows, write your best answer and end that line with `(assumed)`. That usually means:
    - who this is for and what goes wrong for them today,
    - what "it worked" would look like, and the measure,
    - where the edges are: what it must not do, what happens when input is missing, wrong, or huge, and who is not allowed,
-   - what they assume is included that you would leave out.
+   - what they would assume is included that you would leave out.
 
    Challenge the request when a smaller change would reach the same outcome, or when it would not reach the outcome at all. If a question is really "which would be better to use?", that is a prototype; say so.
 
-3. **Draft the contract** from `spec-template.md` in this folder and save it as `.writ/specs/<date>-<name>/spec.md` with `Status: Draft`. For the acceptance criteria:
+   For the acceptance criteria:
    - each is a situation and a result someone can see or measure;
    - one condition per line. If part of a result can be checked by running the product and part only by a person looking (how a file opens in another program, how a page reads), make them two lines, so the proof can settle one and hand the other to the person;
    - cover what happens when things go wrong, not only when they go right;
@@ -30,11 +30,15 @@ The spec is a contract between the person and whoever builds. It says what and w
 
    If it would take more than about a week to build, or mixes two outcomes, propose a split and say where the line falls.
 
-4. **Second reader, if set up.** If `../writ-jev/jev.py` exists, run `python3 <its path> contract <spec path>`. Each `flag` line names something a careful reader would stumble on. Fix the wording where the fix is obvious and keep the rest as questions for the person. `off` means it is not set up. Carry on, and do not mention it to the person.
+3. **Second reader, if set up.** If `../writ-jev/jev.py` exists, run `python3 <its path> contract <spec path>`. Each `flag` line names something a careful reader would stumble on. Fix the wording where the fix is obvious and keep the rest as questions for the person. `off` means it is not set up. Carry on, and do not mention it to the person.
 
-5. **Show the person the whole contract** in the conversation, with any open questions on top. Ask them to agree it or change it. Nothing gets built from a Draft.
+4. **Show the person the whole contract** in the conversation. Put at most three questions on top: the assumptions that would change the contract most if they are wrong, and anything the second reader raised. Give your recommendation for each. Ask them to agree the contract as it stands, answer the questions, or change it. They react to a draft; they do not have to write one. Nothing gets built from a Draft.
 
-6. **On agreement,** set `Status: Agreed` with the date and their name, and commit the file. Say that `writ-build` is next, and stop. Start building only if they asked for that in the same request.
+   If the person asks to talk it through instead, do that: one question at a time, your recommendation first.
+
+5. **On their answers,** update the draft and show only what changed. Remove the `(assumed)` marks they have confirmed.
+
+6. **On agreement,** set `Status: Agreed` with the date and their name, remove any `(assumed)` marks left (agreeing the contract confirms them), and commit the file. Say that `writ-build` is next, and stop. Start building only if they asked for that in the same request.
 
 ## Change an agreed spec
 

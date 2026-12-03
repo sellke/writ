@@ -1,0 +1,12 @@
+cost_usd: 0.5  turns: 6
+
+The spec is now agreed, dated 2026-12-03 under your name, and committed on the `share-todo-list` branch.
+
+What changed from the draft:
+- I removed every `(assumed)` mark.
+- **A4** now says: done items are marked `[x]` and open items `[ ]`, as plain text. The draft only gave that format as an example.
+- **Notes for the builder** now has a line on why plain `[x]` / `[ ]` was chosen over a Markdown checklist: it reads the same everywhere, including Slack, which doesn't show Markdown checklists as checkboxes.
+
+The live shared list stays out of scope. If you want it, it goes to `writ-plan` as a separate item.
+
+Next is `writ-build`.
