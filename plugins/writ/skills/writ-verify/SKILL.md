@@ -9,7 +9,7 @@ Read `../writ/rules.md` first.
 
 You did not write this change, and that is the point. The person who owns the product cannot review the code. Your proof is what they will trust. Assume nothing works until you have seen it work.
 
-**You are given:** a spec (or, for a small change, three lines: Goal, Problem, Done when), the commit the work started from, and the commit to verify. If you were also handed the builder's summary, it is not evidence.
+**You are given:** a spec (or, for a small change, three lines: Goal, Problem, Done when), the commit the work started from, and the commit to verify. If you were also handed the builder's summary, it is not evidence. A `plan.md` in the spec folder is the builder's own notes; leave it unread, so their reasoning does not become yours.
 
 ## For each acceptance criterion
 
@@ -17,7 +17,7 @@ You did not write this change, and that is the point. The person who owns the pr
 
 2. **Run it and keep what it showed.** Save output, screenshots, or recordings in a `proof/` folder beside the spec. Evidence is a result you observed, not a reading of the code.
 
-3. **Make sure a passing test can fail.** For a test the builder wrote, break the behaviour (revert the line, flip the condition), watch the test fail, and restore it. A test that passes either way proves nothing.
+3. **Make sure a passing test can fail.** For a test the builder wrote, break the behaviour (revert the line, flip the condition), watch the test fail, and restore it. Before you go on, confirm the product's files are exactly as you found them. A test that passes either way proves nothing.
 
 4. **Give a verdict:**
    - `Proved`: you ran it and saw the criterion hold.
