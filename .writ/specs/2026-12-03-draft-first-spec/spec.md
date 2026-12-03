@@ -32,11 +32,13 @@ The person's first look at a spec is the whole draft, with the few assumptions t
 
 - **A1.** When `writ-spec` runs on a request with gaps, its first message to the person contains the full draft contract.
 - **A2.** That message asks at most three questions, each with a recommendation.
-- **A3.** Every line in the draft that the request and the project records did not support ends in `(assumed)`.
+- **A3.** Every line in the draft's Problem, Outcome, Measure, and Scope that the request and the project records did not support ends in `(assumed)`.
 - **A4.** When the person agrees the contract, the saved spec reads `Status: Agreed` and contains no `(assumed)` marks.
 - **A5.** `check.py`, pytest on 3.9 and 3.14, and the bash tests pass.
 
 ## Decisions
+
+- **2026-12-03.** A3 narrowed from every line to the Problem, Outcome, Measure, and Scope — two verifier rounds showed agents leave invented criteria details unmarked, and marking them all would bury the three questions that matter — Adam Sellke, on a decision card.
 
 ## Proof
 

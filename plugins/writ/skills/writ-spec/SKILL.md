@@ -13,11 +13,12 @@ The spec is a contract between the person and whoever builds. It says what and w
 
 1. **Read first.** The request, the product plan, any prototype choice or research it came from, the part of the product it touches, and other specs in progress in the same area. Whatever the record already answers, do not ask.
 
-2. **Draft the contract now,** from `spec-template.md` in this folder, and save it as `.writ/specs/<date>-<name>/spec.md` with `Status: Draft`. Do not interview first. Wherever the draft says more than the request and the project's records support, write your best answer and end that line with `(assumed)`. That includes any number, limit, or format you chose for an acceptance criterion. It usually also means:
+2. **Draft the contract now,** from `spec-template.md` in this folder, and save it as `.writ/specs/<date>-<name>/spec.md` with `Status: Draft`. Do not interview first. In the Problem, Outcome, Measure, and Scope, wherever the draft says more than the request and the project's records support, write your best answer and end that line with `(assumed)`. Those are the parts only the person can settle:
    - who this is for and what goes wrong for them today,
    - what "it worked" would look like, and the measure,
-   - where the edges are: what it must not do, what happens when input is missing, wrong, or huge, and who is not allowed,
-   - what they would assume is included that you would leave out.
+   - what is in, and what they would assume is included that you would leave out.
+
+   The acceptance criteria are yours to draft in full, including the edges: what it must not do, what happens when input is missing, wrong, or huge, and who is not allowed. They are in the draft for the person to read; do not mark them.
 
    Challenge the request when a smaller change would reach the same outcome, or when it would not reach the outcome at all. If a question is really "which would be better to use?", that is a prototype; say so.
 
