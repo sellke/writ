@@ -22,7 +22,7 @@ A product manager working with an agent today hits three walls:
 Writ gives the person and the agent a short, shared way of working:
 
 - **People decide what and why. The model decides how.** The person is asked about direction, the contract, taste, and acts that cannot be taken back. Everything else the model decides and reports.
-- **A contract before a build.** One file says the problem, the outcome and its measure, what is in and out, and how anyone could tell it is done. The person agrees it. Any later change to it goes through them.
+- **A contract before a build.** One file says the problem, the outcome and its measure, what is in and out, and how anyone could tell it is done. The person agrees to it. Any later change to it goes through them.
 - **Proof instead of a report.** A verifier that did not write the change checks every line of the contract against the running product and writes down what it ran and what it saw, with steps the person can try themselves.
 - **Plain files in git.** The plan, the contracts, the decisions, and the proofs outlast any one session, model, or tool.
 

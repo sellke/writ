@@ -1,6 +1,6 @@
 ---
 name: writ-jev
-description: Optional second reader for Writ, backed by TypeSafe's Jev. Flags unclear, contradictory, or incomplete acceptance criteria before a contract is agreed, and proof lines whose evidence does not show what they claim. Used by writ-spec and writ-verify; run directly to turn it on or off or to check its status. Part of Writ.
+description: Optional second reader for Writ, backed by TypeSafe's Jev. Flags unclear, contradictory, or incomplete acceptance criteria before a contract is agreed to, and proof lines whose evidence does not show what they claim. Used by writ-spec and writ-verify; run directly to turn it on or off or to check its status. Part of Writ.
 ---
 
 # Writ Jev
@@ -52,7 +52,7 @@ Lines that begin with `check` are weaker: the answer sat between yes and no. Loo
 
 A flag is a reason to read the line again, not a verdict.
 
-- **On a contract:** if the fix is obvious, reword the criterion. If it is not, put it to the person as a question before they agree it.
+- **On a contract:** if the fix is obvious, reword the criterion. If it is not, put it to the person as a question before they agree to it.
 - **On a proof:** look at the evidence again. Gather better evidence, or change the verdict.
 - **If you look again and the line is right,** leave it and move on.
 

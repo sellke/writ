@@ -21,7 +21,7 @@ Shipping is not the outcome. This step checks the outcome and feeds what was lea
 4. **Report,** most important first: what the measure says, the two or three things worth changing, and what to keep doing.
 
 5. **Propose changes and let the person choose:**
-   - **To the roadmap:** a bet to stop, to double, or to add. When they agree the change, edit `roadmap.md` and record the finished bet under Done with what the measure showed.
+   - **To the roadmap:** a bet to stop, to double, or to add. When they agree to the change, edit `roadmap.md` and record the finished bet under Done with what the measure showed.
    - **To the project's standing instructions for agents** (its `AGENTS.md`, `CLAUDE.md`, or rules file): a line that would have prevented a repeated mistake. Prefer a check the project can run, such as a test or a lint rule, over another sentence of instruction.
    - **A decision record,** if a direction changed.
 

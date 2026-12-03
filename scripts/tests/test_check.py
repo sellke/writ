@@ -131,37 +131,40 @@ def test_platform_terms_fail(tree, term):
     assert "plain" in rules(tree)
 
 
-@pytest.mark.parametrize("phrase", ["agree on the scope", "agreed to it", "an agreed-on spec",
-                                    "Agree with it", "agrees upon"])
-def test_agree_with_a_preposition_fails(tree, phrase):
+@pytest.mark.parametrize("phrase", ["agree it", "Agree the edits", "the agreed spec",
+                                    "agreeing the contract", "it is agreed", "agree what to build",
+                                    "agrees it and"])
+def test_agree_with_a_direct_object_fails(tree, phrase):
     skill(tree, "writ-build", "Read `../writ/rules.md` first. Then %s." % phrase)
     assert "agree" in rules(tree)
 
 
-def test_agree_with_a_direct_object_passes(tree):
-    skill(tree, "writ-build", "Read `../writ/rules.md` first. Agree the spec; build the agreed spec. "
-          "Sources agree. Agreement holds.")
+def test_agree_with_a_preposition_passes(tree):
+    skill(tree, "writ-build", "Read `../writ/rules.md` first. Agree on the scope; agree to it. "
+          "Build the agreed-on spec once it is agreed to. Check a claim before you agree with it. "
+          "When they agree, go on. They agreed that it holds. Sources agree. Agreement holds. "
+          "Set `Status: Agreed`. **Agreed:** today.")
     assert check.run(tree) == []
 
 
-def test_readme_agree_with_a_preposition_fails(tree):
-    (tree / "README.md").write_text("Use /writ, /writ-build, and /writ-verify. Agree to it.\n",
+def test_readme_agree_with_a_direct_object_fails(tree):
+    (tree / "README.md").write_text("Use /writ, /writ-build, and /writ-verify. Agree it.\n",
                                     encoding="utf-8")
-    assert "README.md:1 uses 'Agree to'" in details(tree)
+    assert "README.md:1 uses 'Agree it.'" in details(tree)
 
 
 @pytest.mark.parametrize("rel", ["plugins/writ/skills/writ-build/helper.py",
                                  "plugins/writ/plugin.json", ".claude-plugin/marketplace.json",
                                  "AGENTS.md"])
-def test_agree_with_a_preposition_fails_outside_skill_markdown(tree, rel):
+def test_agree_with_a_direct_object_fails_outside_skill_markdown(tree, rel):
     path = tree / rel
     path.parent.mkdir(parents=True, exist_ok=True)
     if path.suffix == ".json":
         data = json.loads(path.read_text(encoding="utf-8"))
-        data["description"] = "Agree on what to build. plugins/writ"
+        data["description"] = "Agree what to build. plugins/writ"
         path.write_text(json.dumps(data), encoding="utf-8")
     else:
-        path.write_text("# before a person agrees to it\n", encoding="utf-8")
+        path.write_text("# before a person agrees it\n", encoding="utf-8")
     assert "agree" in rules(tree)
 
 

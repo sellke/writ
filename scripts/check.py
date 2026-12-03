@@ -16,10 +16,12 @@ Rules:
                 written in a skill exists
   plain         no platform tool name appears in a skill (skills say what must
                 happen, never which tool does it)
-  agree         "agree" takes a direct object in everything that ships or
+  agree         "agree" takes a preposition in everything that ships or
                 instructs: every file in a skill folder (jev.py included), the
                 plugin manifests, the marketplace files, the README, and
-                AGENTS.md. No "agree on", "agree to", "agree with", or "agreed-on"
+                AGENTS.md. "agree to it", "agree on the scope", "the agreed-on
+                spec"; never "agree it", "agree the spec", "the agreed spec",
+                or "it is agreed"
   manifest      the three plugin manifests carry name `writ` and the version in
                 VERSION; the three marketplace files point at plugins/writ
   readme        README.md names every skill
@@ -42,14 +44,30 @@ PLATFORM_TERMS = (
     "EnterPlanMode", "ExitPlanMode", "Task(", "Plan Mode", "Agent Mode",
     "run_in_background", "/compact", "CLAUDE_PLUGIN_ROOT", "CURSOR_PLUGIN_ROOT",
 )
-# "agree" followed by a preposition. Writ writes "agree the spec", "the agreed spec".
-AGREE_PREPOSITION = re.compile(r"\bagree(?:d|s|ing)?[ -](?:on|to|upon|with)\b", re.IGNORECASE)
+# Writ uses "agree" intransitively: "agree to the plan", "agree on the scope",
+# "the agreed-on spec". Any form of the word must be followed by a preposition
+# (or "that"), or end its clause ("when they agree,"). A following word is a
+# direct object ("agree it") or a bare adjective ("the agreed spec"); a passive
+# ending ("it is agreed.") is transitive too. "Agreement" is a different word.
+AGREE_WORD = re.compile(r"\bagree(?:d|s|ing)?\b", re.IGNORECASE)
+AGREE_NEXT_OK = re.compile(r"(?:[ -](?:on|to|upon|with|that)\b|\s*(?:[.,;:!?)\]\"'*`]|$))",
+                           re.IGNORECASE)
+AGREE_PUNCT = re.compile(r"\s*(?:[.,;:!?)\]\"'*`]|$)")
+BE_VERB = re.compile(r"\b(?:is|was|are|were|be|been|being)\s+$", re.IGNORECASE)
 
 
 def agree_findings(text: str, where: str) -> List[Tuple[str, str]]:
-    return [("agree", "%s:%d uses %r; give agree a direct object"
-             % (where, text.count("\n", 0, m.start()) + 1, m.group(0)))
-            for m in AGREE_PREPOSITION.finditer(text)]
+    found: List[Tuple[str, str]] = []
+    for m in AGREE_WORD.finditer(text):
+        rest = text[m.end():]
+        passive = (m.group(0).lower() == "agreed" and AGREE_PUNCT.match(rest)
+                   and BE_VERB.search(text[max(0, m.start() - 12):m.start()]))
+        if AGREE_NEXT_OK.match(rest) and not passive:
+            continue
+        snippet = (m.group(0) + rest.split("\n", 1)[0])[:30].rstrip()
+        found.append(("agree", "%s:%d uses %r; agree takes a preposition (agree to, agree on)"
+                      % (where, text.count("\n", 0, m.start()) + 1, snippet)))
+    return found
 
 
 PLUGIN_MANIFESTS = (
@@ -135,7 +153,7 @@ def check_skill(skill: Path, names: List[str]) -> List[Tuple[str, str]]:
             if term in body:
                 found.append(("plain", "%s uses the platform term %r" % (where, term)))
     # The agree rule reads every text file in the folder, not only Markdown:
-    # jev.py and the manifests once said "agree on" while the skills did not.
+    # jev.py and the manifests once broke the rule while the skills did not.
     for path in sorted(p for p in skill.rglob("*") if p.is_file()):
         try:
             body = path.read_text(encoding="utf-8")

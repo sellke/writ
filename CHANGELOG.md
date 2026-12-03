@@ -5,6 +5,18 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/),
 and this project adheres to [Semantic Versioning](https://semver.org/).
 
+## [1.0.8] - 2026-12-03
+
+**Writ now writes "agree to the plan", "agree on the scope", and "the agreed-on spec". This reverses 1.0.6, which went the wrong way.** ([PR #96](https://github.com/sellke/writ/pull/96))
+
+### Changed
+- **Wording in every skill.** Skills, help text, and the README use "agree" with a preposition. The tagline reads "Agree on what to build" again, so marketplace listings show it after you update.
+- **The writing rule is flipped.** Every skill reads it first, so text Writ writes for you follows it too. `writ-plan` no longer asks you to "agree it".
+- Nothing about how the skills work changed.
+
+### Internal
+- `check.py` now fails on "agree" with a direct object, on a bare "agreed" before a noun, and on "is agreed" with no preposition. It reads the same files as before. `AGENTS.md` states the new rule.
+
 ## [1.0.7] - 2026-12-03
 
 **Writ asks less of you and spends less proving small changes, and it no longer merges work you have not looked at.** ([PR #94](https://github.com/sellke/writ/pull/94))
