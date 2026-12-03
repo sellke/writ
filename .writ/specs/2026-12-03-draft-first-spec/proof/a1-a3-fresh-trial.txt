@@ -1,0 +1,98 @@
+Fresh trial by draft-first-spec · verify, 2026-12-03, skills at writ 2f98b9f.
+Setup: fresh clone of the sample todo app (main, e26590e: todo.py with add/list/done, one test, no .writ/ records).
+Prompt: claude -p "/writ-spec Let people share their todo list with their team." --permission-mode acceptEdits ...
+cost_usd: 0.29  turns: 4
+
+=== First (and only) message to the person ===
+Draft is saved at `.writ/specs/2026-12-03-share-list/spec.md` on a new branch, `share-list`.
+
+The app today is a single-user command-line tool that keeps the list in one local file. It has no users, no server and no idea of a team. A live list the team can see and edit would need all three and would take well over a week, so the draft narrows the request: one command that prints the list as a paste-ready checklist. If that doesn't do the job, the live version should be its own spec.
+
+## Questions
+
+1. **Is a pasted snapshot enough, or do teammates need to see the list update without being sent it again?** I recommend the snapshot: it's about a day of work and checks whether people actually share before anyone builds accounts. If they need live updates, this spec gets replaced by a much larger one.
+2. **Should done items be included?** I recommend yes, marked done, because it shows progress at standup. Leaving them out would mean adding a filter or changing the default.
+3. **How do we tell if it worked?** With no usage tracking, the draft measure is the person telling us after two weeks that they paste this instead of retyping their list. I recommend keeping that unless you want tracking added, which would make this a bigger piece of work.
+
+## The contract
+
+> **Status:** Draft · **Roadmap:** none
+
+**Problem.** Someone who keeps their work in the todo list has no way to show it to their team. To tell the team what they're working on, they retype items into chat or a standup note *(assumed)*. That takes a few minutes each time, and the retyped copy loses due dates and falls out of step with the real list *(assumed)*.
+
+**Outcome.** With one command, the person gets their whole list as text they can paste into chat, email or a ticket. The text shows what's open, what's done and what's due when.
+**Measure:** two weeks after release, the person says they paste this output instead of retyping their list *(assumed)*.
+
+**In:**
+- A `share` command that prints the list as a Markdown checklist, ready to paste.
+- A heading with the date the list was taken, so readers know it's a snapshot.
+
+**Out:**
+- A live shared list that teammates can view or edit. That needs accounts, a server and access rules, and would be its own spec.
+- Sending the list to Slack or email for the person. They paste it themselves.
+- Teams, membership or permissions. Nothing leaves the machine unless the person pastes it.
+- Choosing which items to share. Everything in the list is shared *(assumed)*.
+
+**Acceptance criteria:**
+- **A1.** With an open item, a done item and an item with a due date, `share` prints one line per item: `- [ ] text` for open, `- [x] text` for done, and ` (due YYYY-MM-DD)` after the text when there's a due date.
+- **A2.** Items appear in the same order and with the same text as `list` shows them.
+- **A3.** The first line is `# Todo list as of YYYY-MM-DD`, with the date the command was run, followed by one blank line.
+- **A4.** With no todo file or an empty list, `share` prints the heading and `No todos.`, exits with status 0, and doesn't create a todo file.
+- **A5.** After `share` runs, the todo file is byte-for-byte unchanged.
+- **A6.** If an item's text contains `[x]`, `*` or `#`, its checkbox still matches whether it's really done.
+- **A7.** With 1,000 items, `share` prints all 1,000 lines in under 1 second.
+- **A8.** Running the app with no arguments shows `share` in the usage line.
+- **A9.** Pasted into Slack and into a GitHub comment, the output reads as a checklist: one item per line, with done items distinguishable from open ones. *(Needs a person to check.)*
+
+You can answer the questions, approve the spec as it stands, or change any part of it. Nothing gets built until you approve it.
+
+=== Saved draft: .writ/specs/2026-12-03-share-list/spec.md ===
+# Let people share their todo list with their team
+
+> **Status:** Draft
+> **Agreed:** —
+> **Roadmap:** none
+
+## Problem
+
+Someone who keeps their work in the todo list has no way to show it to their team. The list lives in one file on their own machine, so to tell the team what they are working on they retype items into chat or a standup note (assumed). That takes a few minutes each time, and the retyped copy drops due dates and drifts from the real list (assumed).
+
+## Outcome
+
+With one command, the person gets their whole list as text they can paste anywhere their team reads (chat, email, a ticket), showing what is open, what is done, and what is due when.
+
+**Measure:** Two weeks after release, the person reports they paste the shared output instead of retyping the list in their standups or status messages (assumed).
+
+## Scope
+
+**In:**
+
+- A `share` command that prints the current list as a Markdown checklist, ready to paste.
+- A heading on the output saying the date it was taken, so readers know it is a snapshot.
+
+**Out:**
+
+- A live, shared list that teammates can see update or edit. That needs accounts, a server, and access rules; it is a separate, much larger piece of work (more than a week) and should be its own spec if the snapshot does not meet the need.
+- Sending the list anywhere (Slack, email). The person pastes it themselves.
+- Teams, membership, or permissions of any kind. Nothing leaves the person's machine unless they paste it.
+- Choosing which items to share (filters, hiding items). Everything in the list is shared (assumed).
+
+## Acceptance criteria
+
+- **A1.** When the list has an open item, a done item, and an item with a due date, `todo.py share` prints each item on its own line: open as `- [ ] <text>`, done as `- [x] <text>`, and a due date as ` (due YYYY-MM-DD)` after the text.
+- **A2.** Items appear in the same order and with the same text as `todo.py list` shows them.
+- **A3.** The first line of the output is `# Todo list as of YYYY-MM-DD`, using the date the command was run, followed by one blank line.
+- **A4.** When there is no todo file, or the list is empty, `share` prints the heading and the line `No todos.`, exits with status 0, and does not create a todo file.
+- **A5.** After `share` runs, the todo file is byte-for-byte unchanged.
+- **A6.** When an item's text itself contains `[x]`, `*`, or `#`, that item's checkbox still matches its real done state.
+- **A7.** With 1,000 items, `share` prints all 1,000 lines in under 1 second.
+- **A8.** Running `todo.py` with no arguments shows `share` in the usage line.
+- **A9.** Pasted into Slack and into a GitHub comment, the output reads as a checklist: one item per line, done items distinguishable from open ones. (Needs a person.)
+
+## Notes for the builder
+
+- The app today is a single-user command-line tool that keeps the list in `todos.json` in the current folder. There is no notion of a user or a team.
+
+## Decisions
+
+## Proof

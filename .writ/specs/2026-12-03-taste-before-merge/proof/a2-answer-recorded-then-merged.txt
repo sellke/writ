@@ -1,0 +1,50 @@
+Fresh trial by taste-before-merge · verify, 2026-12-03, skills at writ 2f98b9f.
+Setup: resumed the headless writ-ship session from a1-holds-merge.txt (app4, session f2a89c26), which had pushed the branch and held the merge for A6.
+Person's reply sent: "I pasted it into a Slack message and an email and looked at A6. It reads right: the [x] and [ ] marks are clear and each due date stays with its item."
+cost_usd: 1.74  turns: 7
+
+The share command is merged into `main` and pushed. People can now run `todo.py share` to print their list, dated and ready to paste into Slack or email.
+
+- **A6:** your answer is recorded in the spec's Decisions, and the A6 line now reads accepted by a person.
+- **Merge:** the project's test passed on the merged code. The remote `main` now ends with the commit that marks the spec Shipped.
+- **Cleanup:** the spec reads `Status: Shipped`. The branch is deleted locally and on `origin`. There was no roadmap item to update, since the spec lists none.
+- **Release:** skipped, as you asked.
+
+These were left as they are and noted in the pull request:
+- A file made on purpose from 200,000 nested `[` characters still makes share print a traceback.
+- Piping share into `head` prints a broken-pipe error, as `list` already did.
+- An item whose text contains a line break is shared over two lines.
+- The usage line doesn't mention `share`.
+
+--- origin main after the reply (before it: e26590e todo app only)
+dc5132c Spec status: Shipped (share-todo-list)
+1530b32 Merge share-todo-list: share command prints a pasteable todo list
+579bae0 Record A6 accepted by a person
+3b7cd81 Spec status: Proved
+d1fc6aa Proof for share-todo-list at 6e84977 (verify #2)
+6e84977 Share: report an unreadable or invalid list file in one line (A9); withdraw unsupported proof
+3302f30 Add share command; proof
+39104fa Agree spec: share todo list with team
+e26590e todo app
+
+--- commit that recorded the answer
+commit 579bae0bc5ca6ac3ed9115270d415f9492975242
+Author: Claude <noreply@anthropic.com>
+Date:   Thu Dec 3 01:06:36 2026 +0000
+
+    Record A6 accepted by a person
+
+diff --git a/.writ/specs/2026-12-03-share-todo-list/spec.md b/.writ/specs/2026-12-03-share-todo-list/spec.md
+index 9cd7e81..06e767d 100644
+--- a/.writ/specs/2026-12-03-share-todo-list/spec.md
++++ b/.writ/specs/2026-12-03-share-todo-list/spec.md
+@@ -54,6 +54,7 @@ In one step, the person gets a copy of their current list in a form they can pas
+ ## Decisions
+ 
+ - 2026-12-03, at ship: the earlier proof was withdrawn. It cited evidence files that were never saved, and A9 was marked Proved while share printed a traceback on a corrupt list file. Share now reports a bad file in one line; a fresh verifier re-checks every criterion.
++- 2026-12-03, A6 accepted by Adam Sellke: pasted into a Slack message and an email, the `[x]` / `[ ]` marks are clear and each due date stays with its item.
+ 
+ ## Proof
+ 
+@@ -64,7 +65,7 @@ Verified commit `6e84977` on 2026-12-03 by `share-todo-list · verify #2`. Every
+ - **A3. Proved.** First line is `Todo list, 2026-12-03`, equal to `Todo list, $(date +%F)`; with the clock's local date set back a day (`TZ=America/Los_Angeles`) it printed `Todo list, 2026-12-02`, so the date is today's, not fixed. `proof/a3-heading.txt`, `proof/a3-heading-tz.txt`

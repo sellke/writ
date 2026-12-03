@@ -1,0 +1,28 @@
+A3 check: lines in each draft that neither the request nor the project records support, and that do not end in (assumed).
+
+The request in both trials was only: "Let people share their todo list with their team."
+The project records: todo.py (add/list/done, todos.json in the current folder), one test, no .writ/ plan or specs.
+So any format, threshold, or edge behaviour below came from the model, not the request or the records.
+
+Fresh trial (a1-a3-fresh-trial.txt), saved draft:
+  Outcome: "...text they can paste anywhere their team reads (chat, email, a ticket)..."      no (assumed)
+  In: "A `share` command that prints the current list as a Markdown checklist"           no (assumed)
+  In: "A heading on the output saying the date it was taken"                              no (assumed)
+  A1: open as `- [ ] <text>`, done as `- [x] <text>`                                      no (assumed)
+  A3: first line is `# Todo list as of YYYY-MM-DD`                                         no (assumed)
+  A4: empty list prints `No todos.` and exits 0                                           no (assumed)
+  A7: "With 1,000 items, `share` prints all 1,000 lines in under 1 second."               no (assumed)
+  A8: usage line shows `share`                                                            no (assumed)
+  A9: "Pasted into Slack and into a GitHub comment"                                       no (assumed)
+
+Earlier trial (a1-a3-first-message.txt), first message:
+  In:  "A heading naming it as a todo list, with the date."                                        no (assumed)
+  A3:  first line gives today's date as YYYY-MM-DD                                                 no (assumed)
+  A7:  empty list prints heading plus a "no items" line                                            no (assumed)
+  A9:  damaged file gives one line and an error exit                                               no (assumed)
+  A10: "With 1,000 items, share prints all of them in under 2 seconds."                           no (assumed)
+  (every acceptance criterion A1-A11 is unmarked)
+
+In both drafts (assumed) appears only on Problem, Outcome/Measure, and one or two Scope lines.
+No acceptance criterion carries it, though the skill's own list of what usually only the person
+knows includes "what happens when input is missing, wrong, or huge" (A4/A7/A9/A10 above).

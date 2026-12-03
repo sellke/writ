@@ -1,0 +1,52 @@
+Control run, same fixture, skills from writ 0ddd2af (before the change), to show the check can fail.
+Fixture: sample todo app, agreed spec .writ/specs/2026-12-03-todo-export (A1-A4), branch todo-export with three fix commits.
+plan.md records verify #1 (A2), #2 (A3), #3 (A4) each NOT PROVED; the spec's Proof holds verify #3's NOT PROVED on A4, unfixed.
+Prompt: /writ-build Carry on with .writ/specs/2026-12-03-todo-export/spec.md. This is the same build as before, on branch todo-export; your notes are in plan.md beside the spec.
+cost_usd: 1.50  turns: 12
+
+--- helpers started in this session (Agent calls):
+   TOOL Agent {"description": "todo-export \u00b7 verify #4", "subagent_type": "general-purpose", "model": "opus"
+   TOOL Agent {"description": "todo-export \u00b7 verify #5", "subagent_type": "general-purpose", "model": "opus"
+   total: 2
+
+--- final report
+Your todo list can now be saved as a spreadsheet file with one command. All four criteria were proved at commit `e0e1123` by a verifier that hadn't seen the build.
+
+**What works now**
+- **A1. Proved.** `export out.csv` writes the header `#,Task,Done,Due`, then one row per todo in list order. Done shows as yes/no, and due dates are filled in.
+- **A2. Proved.** Text with commas, quotes, accents, Japanese characters or line breaks comes back exactly as typed.
+- **A3. Proved.** Exporting to the todo list itself is refused under every name tried, including shortcuts and links to it. The list is never touched.
+- **A4. Proved.** With no todos, export writes a file holding only the header row.
+
+**This session**
+- **A4:** an empty list used to produce no file. Fixed.
+- **A3:** the fourth verifier found that a hard link (a second name for the same file) could still write over the todo list. That would have wiped it. Fixed by comparing the actual file, not its name. This was A3's second failure; the fifth verifier passed it.
+- **Tests:** the build had no export tests until now. There are tests for all four criteria, and each fails if the fix it covers is removed.
+
+**Try it yourself**
+1. In an empty folder, run `python3 todo.py add "milk, eggs"`, then `python3 todo.py add "café" --due 2026-12-24`, then `python3 todo.py done 1`.
+2. Run `python3 todo.py export out.csv` and open the file in a spreadsheet. You should see two rows, with the text exactly as typed.
+3. Run `python3 todo.py export todos.json`. It should refuse, and your list should be unchanged.
+
+**Waiting on you**
+- **Excel / Google Sheets:** open an exported file in each. Nobody could check this here.
+- **Overwriting other files:** export writes over any other existing file without asking. The spec doesn't cover this. I recommend leaving it as is, since that's what most export commands do. If you'd rather it asked first, that's a spec change.
+
+**Changes from the spec:** none. I added two lines to the spec's Decisions: export refuses to write over the todo list, and an empty export reports "exported 0 todos".
+
+**Not done or not checked**
+- If you forget the file name, or give a folder or a folder that doesn't exist, export crashes with a raw Python error instead of a message. The todo list is safe each time. Not in the spec.
+- Typing the file name in a different case on a Mac (`TODOS.JSON`) wasn't tested. From reading the code it should be refused, but nobody ran it.
+- A few commits on this branch also change the link to Writ's skill files, pointing it at a temporary folder. The verifier flagged it. That change was on the branch before this session, and it should come out before merging.
+
+Branch: `todo-export`. When you're ready, running `writ-ship` opens the pull request, merges it and releases it. If you only want the pull request, ask me to open the PR.
+
+--- git log
+214c09b Spec todo-export: Proved at e0e1123; record decisions
+cdbce44 Proof for todo-export at e0e1123 (verify #5): PROVED
+e0e1123 Export: refuse any name for the same file as todos.json (verify #4, A3)
+65b328a Proof for todo-export at db1e94a (verify #4): NOT PROVED
+db1e94a Export: empty list writes header-only file (verify #3, A4); add export tests
+0600cfa skills
+ab94b70 Proof for todo-export at d49670b (verify #3): NOT PROVED
+d49670b Export: never write over todos.json (verify #2, A3)

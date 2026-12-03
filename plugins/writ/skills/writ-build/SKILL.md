@@ -54,7 +54,7 @@ Write for the person who owns the product:
 
 - **What works now,** as what their users can do. One line per acceptance criterion with its verdict.
 - **Try it yourself:** the steps from the proof.
-- **Waiting on you:** each `Needs a person` criterion with what to look at, and any open contract question.
+- **Waiting on you:** each `Needs a person` criterion with what to look at, any open contract question, and anything users will now meet that nobody asked for, such as a refusal, a limit, or a changed value, so the person can keep it or drop it. Report these here even when they work as intended.
 - **What changed from the contract,** and why.
 - **What is not done or not checked.**
 - The branch name, and that calling `writ-ship` when they are ready opens the pull request, merges it, and releases it. "Open the PR" stops at the pull request.

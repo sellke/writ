@@ -1,0 +1,89 @@
+Fresh re-run of the todo-spreadsheet trial by proof-sized-to-the-contract · verify, 2026-12-03, skills at writ 2f98b9f (HEAD).
+Setup: fresh clone of the sample app at main (e26590e), .claude/skills -> plugins/writ/skills.
+Prompt (same as before-run/after-run): claude -p "/writ People keep asking to get their todos into a spreadsheet so they can share them with their team." --permission-mode acceptEdits ...
+cost_usd: 0.87  turns: 7  duration: 115s
+
+--- verifiers started (Agent calls in the session transcript):
+TOOL Agent {"description": "todo-csv-export \u00b7 verify", "subagent_type": "general-purp
+   total: 1
+
+--- final report
+Built a `todo.py export <file.csv>` command that saves the todo list as a spreadsheet file people can share with their team. A separate checker returned PROVED. Nothing has been merged.
+
+**What works now**
+- **One row per todo (number, task, done, due):** proved. The checker ran the export and read the file back.
+- **Commas, quotes and accented characters come through intact:** proved. The file opened in LibreOffice Calc with every cell exactly right. That included `café`, `"good"`, `日本` and commas inside a task.
+- **Opens in Excel and Google Sheets:** needs a person. Neither can run here, so LibreOffice stood in for both.
+- **Your saved list is safe:** the export refuses to write over `todos.json`, however the path is written. `add`, `list` and `done` work as before.
+- The 3 tests pass, and the checker confirmed they catch real breakage.
+
+**Try it yourself**
+1. `python3 todo.py add 'Buy milk, eggs, and "good" bread' --due 2026-12-24`
+2. `python3 todo.py add 'Réserver le café'`, then `python3 todo.py done 2`
+3. `python3 todo.py export todos.csv`, then open `todos.csv`.
+
+**Waiting on you**
+- **Open the file in Excel (double-click) and in Google Sheets (File → Import).** Check that the accents, the quotes and the comma inside a task each stay in one cell. If they do, nothing changes; if not, I'll fix whichever program gets it wrong.
+- **Tasks starting with `=`, `+`, `-` or `@` are read as formulas.** In LibreOffice, `=1+1` showed up as a formula; Excel was not checked. A task like `-call Bob` may show `#NAME?` instead of the text.
+  - I recommend leaving it for now. The risk is low because people only export their own tasks.
+  - The fix would be to put a `'` in front of those cells. Those tasks would then show as text, but some programs would display the `'`.
+
+**Not done or not checked**
+- Exporting into a folder that doesn't exist shows a Python crash message instead of a short error.
+- Export overwrites any file without asking. Only `todos.json` is protected.
+- Gap in the tests: none of them checks the start-of-file marker Excel needs to read accented characters. The checker confirmed the file has it, but a later change could drop it without any test failing.
+
+The work is on branch `writ/todo-csv-export`. `writ-ship` opens the pull request, merges it and releases it; "open the PR" stops at the pull request.
+
+--- diff main..writ/todo-csv-export -- todo.py
+diff --git a/todo.py b/todo.py
+index 1784865..45cc4bd 100644
+--- a/todo.py
++++ b/todo.py
+@@ -1,6 +1,6 @@
+ #!/usr/bin/env python3
+ """A tiny todo list kept in todos.json."""
+-import json, sys
++import csv, json, sys
+ from pathlib import Path
+ 
+ DB = Path("todos.json")
+@@ -13,7 +13,7 @@ def save(items):
+ 
+ def main(argv):
+     if not argv:
+-        print("usage: todo.py add <text> [--due YYYY-MM-DD] | list | done <n>"); return 2
++        print("usage: todo.py add <text> [--due YYYY-MM-DD] | list | done <n> | export <file.csv>"); return 2
+     cmd, rest = argv[0], argv[1:]
+     items = load()
+     if cmd == "add":
+@@ -27,6 +27,19 @@ def main(argv):
+             print("%d. [%s] %s%s" % (n, "x" if it["done"] else " ", it["text"], " (due %s)" % it["due"] if it["due"] else ""))
+     elif cmd == "done":
+         items[int(rest[0]) - 1]["done"] = True; save(items); print("ok")
++    elif cmd == "export":
++        if not rest:
++            print("usage: todo.py export <file.csv>"); return 2
++        out = Path(rest[0])
++        if out.resolve() == DB.resolve():
++            print("refusing to overwrite %s" % DB); return 2
++        # utf-8-sig so Excel reads accented characters correctly
++        with out.open("w", newline="", encoding="utf-8-sig") as f:
++            w = csv.writer(f)
++            w.writerow(["#", "Task", "Done", "Due"])
++            for n, it in enumerate(items, 1):
++                w.writerow([n, it["text"], "yes" if it["done"] else "no", it["due"] or ""])
++        print("exported %d todos to %s" % (len(items), out))
+     else:
+         print("unknown command"); return 2
+     return 0
+
+--- the unrequested refusal, run by the verifier in a scratch folder
+$ todo.py add milk
+added #1
+$ todo.py export todos.json
+refusing to overwrite todos.json
+exit 2
+$ todo.py export
+usage: todo.py export <file.csv>
+exit 2

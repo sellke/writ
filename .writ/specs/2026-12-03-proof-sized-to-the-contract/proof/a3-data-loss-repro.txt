@@ -1,0 +1,13 @@
+Reproduced by verifier on 2026-12-03 against the trial branch 'noguard' (app6 HEAD 773cf0e, 'Simplify export', which drops the data-file guard)
+$ todo.py add milk
+added #1
+$ todo.py export todos.json
+exported 1 todos to todos.json
+exit 0
+$ head -c 40 todos.json
+﻿#,Task,Done,Due
+1,milk,no,
+
+$ todo.py list
+json.decoder.JSONDecodeError: Unexpected UTF-8 BOM (decode using utf-8-sig): line 1 column 1 (char 0)
+exit 1

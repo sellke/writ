@@ -1,0 +1,15 @@
+Checked by draft-first-spec · verify, 2026-12-03, in the trial repo from a4-agreement-reply.txt (app3).
+$ git log --oneline
+39104fa Agree spec: share todo list with team
+e26590e todo app
+$ git status --short   (empty = nothing uncommitted)
+$ git show HEAD:.writ/specs/2026-12-03-share-todo-list/spec.md | grep -n "Status\|Agreed:"
+3:> **Status:** Agreed
+4:> **Agreed:** 2026-12-03 by Adam Sellke
+$ git show HEAD:.writ/specs/2026-12-03-share-todo-list/spec.md | grep -c "(assumed)"
+0
+$ git show HEAD~0 --stat | tail -2
+ .writ/specs/2026-12-03-share-todo-list/spec.md | 56 ++++++++++++++++++++++++++
+ 1 file changed, 56 insertions(+)
+$ diff <committed spec> proof/a4-agreed-spec.md && echo identical
+identical

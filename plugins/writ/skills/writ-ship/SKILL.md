@@ -15,7 +15,7 @@ Stop early only for what the person alone can settle, such as a contract questio
 
 1. **Check it is ready.** The branch's spec should read `Status: Proved`, with a proof that covers the last change to the product. If the product changed since the proof, or there is no proof, have a fresh helper follow `../writ-verify/SKILL.md` first. A small change with no spec needs its verifier's verdict the same way.
 
-   **Taste before merge.** A criterion marked `Needs a person` is the person's to judge, and "ship it" does not say they judged it. Unless they have said they looked, list each one with what to look at, and ask once whether it is right. Open the pull request while you wait; merge only after they answer. Record the answer in the spec's **Decisions**, or in the pull request when there is no spec. If they say it is wrong, that is a contract question, not a merge.
+   **Taste before merge.** A criterion marked `Needs a person` is the person's to judge, and "ship it" does not say they judged it. Unless they have said they looked, list each one with what to look at, and ask once whether it is right. Open the pull request while you wait; merge only after they answer. Record the answer in the spec's **Decisions**, or in the pull request when there is no spec. Leave the verifier's **Proof** as it was written. If they say it is wrong, that is a contract question, not a merge.
 
 2. **Bring the branch up to date** with the main branch. Resolve conflicts yourself. If resolving one means choosing between two behaviours, that is a contract question for the person. Run the project's checks again afterwards.
 

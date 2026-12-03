@@ -1,0 +1,19 @@
+commit: 2f98b9f  date: 2026-12-03
+$ python3 scripts/check.py
+pass
+check: 11 skills, 609 lines of skill text, 0 failures
+exit 0
+$ uv run --isolated --python 3.9 --with pytest pytest
+........................................................................ [ 90%]
+.................                                                        [100%]
+
+============================= 172 passed in 1.31s ==============================
+$ uv run --isolated --python 3.14 --with pytest pytest
+........................................................................ [ 90%]
+.................                                                        [100%]
+
+============================= 172 passed in 1.80s ==============================
+$ for t in scripts/tests/test_*.sh; do bash "$t" || echo "FAIL $t"; done
+PASS: installing from this repo delivers every plugins/writ/skills/*/SKILL.md
+
+47 passed, 0 failed
