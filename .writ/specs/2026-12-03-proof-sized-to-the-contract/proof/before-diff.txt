@@ -1,0 +1,75 @@
+diff --git a/todo.py b/todo.py
+index 1784865..206d0c5 100644
+--- a/todo.py
++++ b/todo.py
+@@ -1,10 +1,33 @@
+ #!/usr/bin/env python3
+ """A tiny todo list kept in todos.json."""
+-import json, sys
++import csv, io, json, sys
+ from pathlib import Path
+ 
+ DB = Path("todos.json")
+ 
++def safe_cell(s):
++    # Stop spreadsheets from running a todo's text as a formula.
++    return "'" + s if s[:1] in ("=", "+", "-", "@", "\t", "\r") else s
++
++HEADER = ["#", "Task", "Done", "Due"]
++
++def is_export(path):
++    # Only files this command wrote may be overwritten, so todo lists and
++    # other people's spreadsheets are never clobbered.
++    with open(path, "rb") as f:
++        return f.read(64).startswith(("﻿" + ",".join(HEADER) + "\r\n").encode("utf-8"))
++
++def export(items, path):
++    # Build the whole file first so a bad character can't leave a half-written one.
++    buf = io.StringIO(newline="")
++    w = csv.writer(buf)
++    w.writerow(HEADER)
++    for n, it in enumerate(items, 1):
++        w.writerow([n, safe_cell(it["text"]), "yes" if it["done"] else "no", it["due"] or ""])
++    data = buf.getvalue().encode("utf-8-sig")  # BOM so Excel reads accents correctly
++    with open(path, "wb") as f:
++        f.write(data)
++
+ def load():
+     return json.loads(DB.read_text()) if DB.exists() else []
+ 
+@@ -13,7 +36,7 @@ def save(items):
+ 
+ def main(argv):
+     if not argv:
+-        print("usage: todo.py add <text> [--due YYYY-MM-DD] | list | done <n>"); return 2
++        print("usage: todo.py add <text> [--due YYYY-MM-DD] | list | done <n> | export <file.csv>"); return 2
+     cmd, rest = argv[0], argv[1:]
+     items = load()
+     if cmd == "add":
+@@ -27,6 +50,26 @@ def main(argv):
+             print("%d. [%s] %s%s" % (n, "x" if it["done"] else " ", it["text"], " (due %s)" % it["due"] if it["due"] else ""))
+     elif cmd == "done":
+         items[int(rest[0]) - 1]["done"] = True; save(items); print("ok")
++    elif cmd == "export":
++        if not rest:
++            print("usage: todo.py export <file.csv>"); return 2
++        out = Path(rest[0])
++        if out.is_dir():
++            print("%s is a folder; give a file name such as todos.csv" % out); return 2
++        if not out.parent.is_dir():
++            print("no such folder: %s" % out.parent); return 2
++        # resolve() follows links, so a link can't smuggle the write elsewhere.
++        if out.resolve().suffix.lower() != ".csv":
++            print("export file must end in .csv: %s" % out); return 2
++        try:
++            if out.exists() and not is_export(out):
++                print("refusing to overwrite %s: it is not an earlier export" % out); return 2
++            export(items, out)
++        except OSError as e:
++            print("could not write %s: %s" % (out, e.strerror)); return 2
++        except UnicodeError:
++            print("a todo contains a character that can't be saved; nothing was exported"); return 2
++        print("exported %d todos to %s" % (len(items), out))
+     else:
+         print("unknown command"); return 2
+     return 0

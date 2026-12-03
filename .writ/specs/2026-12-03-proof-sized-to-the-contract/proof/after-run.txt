@@ -1,0 +1,27 @@
+cost_usd: 1.22  turns: 10
+
+I added `todo.py export` on branch `writ/todo-csv-export`. It writes the whole todo list to a spreadsheet file people can send to their team. A separate checker that hadn't seen my work confirmed it does what the three lines above ask (verdict: PROVED).
+
+**What users can do now**
+- Running `python3 todo.py export` writes `todos.csv`, or `export somefile.csv` to pick the name. Proved.
+- The file has one row per todo, with columns #, Task, Done (yes/no) and Due. Proved: the checker opened it in LibreOffice, and dates came through as real dates. It also worked with 2,000 todos.
+- Commas, quotes, accents, emoji and line breaks come through exactly as typed. Proved.
+- Exporting over the app's own data file is refused, so no data is lost. Proved.
+- Excel, Google Sheets and Numbers themselves were not tested, because none of them can run here. This needs a person (see below).
+
+**Try it yourself**
+1. `python3 todo.py add 'Buy milk, eggs, and "fancy" bread' --due 2026-12-10`
+2. `python3 todo.py add 'Café crème à Zürich'`, then `python3 todo.py done 2`
+3. `python3 todo.py export`, then open `todos.csv` in your spreadsheet program.
+
+**Waiting on you**
+- **Spot-check it in Excel, Sheets and Numbers.** Open the file in each and check that the accents look right and there are 4 columns. In Excel set to a European region, also check that everything doesn't land in column A.
+- **Formula protection: I added this without being asked.** A task starting with `=`, `+`, `-` or `@` gets an apostrophe in front of it in the file, so `-call mom` shows as `'-call mom`. Without it, a shared file could run a formula when a teammate opens it. My recommendation is to keep it. The other option is to protect only tasks starting with `=`: ordinary tasks stay clean, but tasks starting with `+`, `-` or `@` can still run as formulas.
+- **"Share with team" could mean more than a file.** I built a file people send around. A live shared Google Sheet that stays in sync is a much bigger job and would need a spec first. Say if that's what people actually want.
+
+**Known gaps (none block)**
+- Exporting into a folder that doesn't exist shows a raw error message instead of a plain one. No data is lost.
+- Export overwrites an existing file of the same name without asking.
+- After the check, I added one test so you'd be warned if the file ever stops working with accents in Excel. It's a test-only change, so the checked product is the same. I saw the test fail when that part was broken and pass when it was restored.
+
+Use `writ-ship` when you're ready to open the pull request, merge and release.

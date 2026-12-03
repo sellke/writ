@@ -1,0 +1,46 @@
+diff --git a/todo.py b/todo.py
+index 1784865..da6849e 100644
+--- a/todo.py
++++ b/todo.py
+@@ -1,6 +1,6 @@
+ #!/usr/bin/env python3
+ """A tiny todo list kept in todos.json."""
+-import json, sys
++import csv, json, sys
+ from pathlib import Path
+ 
+ DB = Path("todos.json")
+@@ -11,9 +11,23 @@ def load():
+ def save(items):
+     DB.write_text(json.dumps(items, indent=2))
+ 
++def cell(text):
++    # A cell starting with one of these runs as a formula when opened in a spreadsheet.
++    return "'" + text if text[:1] in ("=", "+", "-", "@") else text
++
++def export(items, path):
++    if path.resolve() == DB.resolve():
++        print("refusing to overwrite %s" % DB); return 2
++    with path.open("w", newline="", encoding="utf-8-sig") as f:
++        w = csv.writer(f)
++        w.writerow(["#", "Task", "Done", "Due"])
++        for n, it in enumerate(items, 1):
++            w.writerow([n, cell(it["text"]), "yes" if it["done"] else "no", it["due"] or ""])
++    print("exported %d todos to %s" % (len(items), path)); return 0
++
+ def main(argv):
+     if not argv:
+-        print("usage: todo.py add <text> [--due YYYY-MM-DD] | list | done <n>"); return 2
++        print("usage: todo.py add <text> [--due YYYY-MM-DD] | list | done <n> | export [file.csv]"); return 2
+     cmd, rest = argv[0], argv[1:]
+     items = load()
+     if cmd == "add":
+@@ -27,6 +41,8 @@ def main(argv):
+             print("%d. [%s] %s%s" % (n, "x" if it["done"] else " ", it["text"], " (due %s)" % it["due"] if it["due"] else ""))
+     elif cmd == "done":
+         items[int(rest[0]) - 1]["done"] = True; save(items); print("ok")
++    elif cmd == "export":
++        return export(items, Path(rest[0] if rest else "todos.csv"))
+     else:
+         print("unknown command"); return 2
+     return 0
