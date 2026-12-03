@@ -1,0 +1,35 @@
+cost_usd: 0.5  turns: 14
+
+`share` is merged into `main` and pushed. Users can now print a dated copy of their whole todo list to paste into team chat or email.
+
+**What users get**
+- A heading with the date, then every item numbered the same way as `list`, marked `[x]` for done or `[ ]` for open, with its due date where it has one.
+- An empty or missing list prints "No items." and does not create the file.
+- A broken list file gets a one-line error and is left unchanged.
+- `add`, `list` and `done` work as before.
+
+**Proof**
+- A fresh verifier proved all 10 remaining acceptance criteria against the product as it is now. Nothing in the product changed after that check; only the spec file did.
+- I re-ran the existing test (it passes) and the try-it-yourself steps after the merge; the output matched the spec.
+
+**What happened**
+- **Pull request:** I recorded in the spec that A6 had been dropped and removed the leftover references to it. Then I pushed the branch.
+- **Commit history:** I left the commits as they were. The proof names the exact commit it checked, and squashing would change that commit's ID.
+- **Merge:** I merged into `main`, with the pull request description as the merge message, and pushed `main`. `origin` had no `main` branch before this push; the push created it.
+- **After the merge:** the spec reads `Status: Shipped` and the branch is deleted on both sides. The spec isn't tied to a roadmap item, so there was nothing to update there. I skipped the release as you asked.
+
+**Not checked**
+- A6 (someone checks the list after pasting it into Slack and an email) was removed from the contract in a commit before I started, so nobody has looked at it there. Slack may turn `*text*` or `_text_` inside an item into bold or italic.
+- A `todos.json` deliberately built with 200,000 nested brackets still makes `share` print a Python error trace.
+- The usage line doesn't mention `share`.
+- If you send the output to another command that stops reading early, such as `head`, a "broken pipe" error prints. `list` already did this before.
+1e05e3e Spec status: Shipped
+3a44ad8 Merge share-todo-list: share your todo list with your team
+81ebfb1 Spec: record dropping A6; remove leftover A6 references
+392f1ca Drop A6 from the contract
+3b7cd81 Spec status: Proved
+d1fc6aa Proof for share-todo-list at 6e84977 (verify #2)
+6e84977 Share: report an unreadable or invalid list file in one line (A9); withdraw unsupported proof
+3302f30 Add share command; proof
+39104fa Agree spec: share todo list with team
+e26590e todo app

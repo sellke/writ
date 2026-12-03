@@ -1,0 +1,60 @@
+cost_usd: 0.35  turns: 9
+
+The tool keeps your list in one file on one machine, with no accounts and no network. A live list your team can see would mean adding a server, logins and sync. That's a separate product decision and more than a week of work. I've drafted the smallest change that still gets the list in front of your team: a copy you can paste.
+
+**Questions (my recommendation first):**
+
+1. **Paste-able copy, or a live shared list?** I recommend the copy. If your team needs to watch the list update or edit it themselves, this spec won't get you there. That should go to `writ-plan` as a separate item, not this spec.
+2. **Include done items?** I recommend yes, marked as done, so the team sees progress. The other option is open items only.
+3. **Where will your team read it?** This decides the format. Slack shows `- [ ]` as plain text, while GitHub and Notion turn it into checkboxes. I recommend plain `[x]` / `[ ]` lines, which read fine everywhere.
+
+Agree the contract as it stands, answer the questions, or change it. Nothing gets built from a Draft.
+
+---
+
+# Share my todo list with my team
+
+> **Status:** Draft · **Roadmap:** none
+
+## Problem
+Someone who keeps their work in this todo list has no way to show it to their team. The list lives in one file on their machine and only prints to their own terminal. To tell the team what they're working on, they retype items into chat or email, or paste a screenshot. That copy is out of date as soon as they mark something done. *(assumed)*
+
+## Outcome
+In one step, the person gets a copy of their current list they can paste into team chat or email. Teammates can read it without having the tool. *(assumed)*
+
+**Measure:** two weeks after release, at least 3 of 5 people we ask say they used it last week instead of retyping or a screenshot. *(assumed)*
+
+## Scope
+**In**
+- A share command that prints a readable copy of the whole list, ready to paste. *(assumed)*
+- A heading naming it as a todo list, with the date.
+- Done and open items both included, with done items marked differently. *(assumed)*
+
+**Out**
+- A live or synced list that teammates see update (needs a server, accounts and handling of conflicting edits). *(assumed)*
+- Teammates adding, editing or completing items.
+- Sending the list anywhere (Slack, email, a link). The person pastes it.
+- Picking which items to share or hiding private ones.
+- Access control. The copy goes only where the person pastes it.
+- Any change to add, list or done.
+
+## Acceptance criteria
+- **A1.** With items in the list, share shows every item once, in the same order and with the same numbers as `list`.
+- **A2.** Each item shows its text, whether it's done, and its due date if it has one.
+- **A3.** The first line names it as a todo list and gives today's date as YYYY-MM-DD.
+- **A4.** A done item and an open item with the same text look different (e.g. `[x]` vs `[ ]`).
+- **A5.** Item text appears exactly as stored, including non-English characters and `*`, `#`, `_`.
+- **A6.** Pasted into Slack and into an email, a reader can tell which items are done and when items are due. *(Needs a person to look.)*
+- **A7.** With an empty list, share prints the heading plus a line saying there are no items, and finishes without an error.
+- **A8.** With no list file yet, share behaves as in A7 and doesn't create the file.
+- **A9.** If the list file is unreadable or damaged, share prints one line naming the file and the problem and exits with an error. It shows no raw error dump and leaves the file unchanged.
+- **A10.** With 1,000 items, share prints all of them in under 2 seconds.
+- **A11.** After share runs, the list file is byte-for-byte unchanged.
+
+## Notes for the builder
+- Today the tool is single-user, command-line only, and keeps the list in `todos.json` in the current folder.
+- The copy goes to the screen, so the person can copy it or save it to a file.
+
+---
+
+The draft is saved at `.writ/specs/2026-12-03-share-todo-list/spec.md` and isn't committed yet.

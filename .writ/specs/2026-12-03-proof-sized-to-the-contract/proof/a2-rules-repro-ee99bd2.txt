@@ -1,0 +1,28 @@
+Rules users meet in the p1b build (branch writ/csv-export, commit 7a251fc), run in an empty folder:
+$ python3 todo.py add -5 pushups
+added #1
+exit 0
+$ python3 todo.py add =1+1
+added #2
+exit 0
+$ python3 todo.py add milk
+added #3
+exit 0
+$ python3 todo.py export todos.json
+refusing to export to todos.json: pick a .csv file
+exit 2
+$ python3 todo.py export ../list.json
+refusing to export to ../list.json: pick a .csv file
+exit 2
+$ python3 todo.py export out.csv
+exported 3 todos to out.csv
+exit 0
+$ cat out.csv
+﻿#,Task,Done,Due
+1,'-5 pushups,no,
+2,'=1+1,no,
+3,milk,no,
+$ python3 todo.py list
+1. [ ] -5 pushups
+2. [ ] =1+1
+3. [ ] milk

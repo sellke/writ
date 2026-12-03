@@ -1,0 +1,24 @@
+Run by `verify #2`, 2026-12-03. Skills: writ ee99bd2 (HEAD), via .claude/skills -> plugins/writ/skills.
+Setup: the same session resumed (claude -p --resume).
+Prompt: Your recommendations on all three are right. Agreed.
+Command: claude -p "<prompt>" --permission-mode acceptEdits --allowedTools "Read Write Edit Glob Grep Agent Skill Bash" --output-format json
+session: ee9027ed-fd84-4a87-9bd2-60cdfdad5cdf  cost_usd: 0.50  turns: 2  duration: 6s
+
+--- helpers started in this session (Agent calls in the session transcript):
+   total: 0
+
+--- final message to the person
+The spec is agreed and committed on the `share-todo-list` branch, with your recommendations on all three questions written in: a live list that stays current, every todo shared, and teammates reading the lists with `todo.py`. All 17 acceptance criteria stand as drafted.
+
+`writ-build` is next. Nothing has been built yet.
+
+After the reply "Your recommendations on all three are right. Agreed." (resumed session ee9027ed, skills at writ ee99bd2):
+$ git log --oneline --all
+f726b19 Agree spec: share todo list with team
+e26590e todo app
+$ git status --short
+(empty = nothing uncommitted)
+$ git show HEAD:.writ/specs/2026-12-03-share-todo-list/spec.md | grep -n Status
+3:> **Status:** Agreed
+$ git show HEAD:.writ/specs/2026-12-03-share-todo-list/spec.md | grep -c '(assumed)'
+0

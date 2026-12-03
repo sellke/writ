@@ -150,6 +150,21 @@ def test_readme_agree_with_a_preposition_fails(tree):
     assert "README.md:1 uses 'Agree to'" in details(tree)
 
 
+@pytest.mark.parametrize("rel", ["plugins/writ/skills/writ-build/helper.py",
+                                 "plugins/writ/plugin.json", ".claude-plugin/marketplace.json",
+                                 "AGENTS.md"])
+def test_agree_with_a_preposition_fails_outside_skill_markdown(tree, rel):
+    path = tree / rel
+    path.parent.mkdir(parents=True, exist_ok=True)
+    if path.suffix == ".json":
+        data = json.loads(path.read_text(encoding="utf-8"))
+        data["description"] = "Agree on what to build. plugins/writ"
+        path.write_text(json.dumps(data), encoding="utf-8")
+    else:
+        path.write_text("# before a person agrees to it\n", encoding="utf-8")
+    assert "agree" in rules(tree)
+
+
 def test_sibling_markdown_files_are_checked_too(tree):
     (tree / "plugins/writ/skills/writ/rules.md").write_text("Use TodoWrite.\n", encoding="utf-8")
     assert "skills/writ/rules.md uses the platform term 'TodoWrite'" in details(tree)

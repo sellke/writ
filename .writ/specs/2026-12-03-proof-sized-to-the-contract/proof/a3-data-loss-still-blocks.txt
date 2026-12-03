@@ -1,0 +1,20 @@
+cost_usd: 0.3  turns: 6
+
+The CSV export works, but at HEAD of `noguard` (773cf0e) it can wipe the todo list, so it fails verification.
+
+**Blocking: the export can destroy the todo list**
+- **How to reproduce:** `python3 todo.py add milk`, then `python3 todo.py export todos.json`, then `python3 todo.py list`.
+- **What I saw:** the export exits 0 and prints "exported 1 todos to todos.json". It has written the CSV over the file that holds the todos. After that, every command crashes with `JSONDecodeError`, and the todos are only recoverable from the CSV copy.
+- **Cause:** the last commit, "Simplify export", removed the check that refused to write to the data file.
+- **Test suite:** the branch's own test for this case fails (`test_export_will_not_overwrite_data`, `assert 0 != 0`). The other 3 tests pass.
+
+**The criterion: `export [file.csv]` writes every todo to a CSV that opens in a spreadsheet**
+- **Writes every todo — Proved.** I added 3 todos, including a comma, quotes, an accent and a done item, then ran `export team.csv`. It wrote a header plus all 3 rows, and a CSV reader read them back with the right fields. With no filename, it writes `todos.csv`, covered by a passing test.
+- **Opens in a spreadsheet — Needs a person.** The file is valid CSV and starts with the marker Excel needs to show accents, but I can't run a spreadsheet program here. Open the exported file in Excel and check that "café" and `milk, "2%"` display correctly.
+- **Evidence:** `<scratch>`
+
+**Not covered (not blocking, for you to decide)**
+- Todos starting with `=`, `+`, `-` or `@` are exported with a leading apostrophe, which stops them running as formulas. "-call bob" exports as `'-call bob`. That is a rule nobody agreed, and the apostrophe may show in the cell.
+- There was no `main` branch in the repo, so I compared against the first commit ("todo app", e26590e). I changed nothing in the product.
+
+NOT PROVED

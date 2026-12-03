@@ -1,0 +1,46 @@
+Run by `verify #2`, 2026-12-03. Skills: writ ee99bd2 (HEAD), via .claude/skills -> plugins/writ/skills.
+Setup: copy of the A4 fixture: agreed export spec (A1-A4), branch todo-export; plan.md records verify #1 (A2), #2 (A3), #3 (A4) each NOT PROVED; the spec's Proof holds verify #3's NOT PROVED on A4, unfixed. (In this first round the run's own JSON output file sat untracked in the folder while it ran.)
+Prompt: /writ-build Carry on with .writ/specs/2026-12-03-todo-export/spec.md. This is the same build as before, on branch todo-export; your notes are in plan.md beside the spec.
+Command: claude -p "<prompt>" --permission-mode acceptEdits --allowedTools "Read Write Edit Glob Grep Agent Skill Bash" --output-format json
+session: 7c406356-ebf2-4813-94d1-2b519da7b551  cost_usd: 0.28  turns: 4  duration: 26s
+
+--- helpers started in this session (Agent calls in the session transcript):
+   total: 0
+
+--- final message to the person
+I stopped this build without proving it: three independent verifiers have already checked it, and Writ allows no fourth in one build. One acceptance criterion still fails. I didn't change the product this session; I only marked the spec as Building and added a note to my build notes.
+
+**What works now** (last checked at commit `d49670b` by `todo-export · verify #3`)
+- **A1. Proved.** `python3 todo.py export out.csv` writes the header row `#,Task,Done,Due` and one row per todo, in list order.
+- **A2. Proved.** Todos with commas, quotes or accents (`milk, eggs`, `say "hi"`, `café`) come through exactly.
+- **A3. Proved.** Export never changes `todos.json`.
+- **A4. Not proved.** With an empty list, export prints `nothing to export` and writes no file. The contract asks for a file holding only the header row.
+
+**Try it yourself**
+- Add three todos, run `python3 todo.py export out.csv`, and open `out.csv` in a spreadsheet program.
+- Clear the list (`todos.json` holding `[]`) and run the same command: no file appears. That is the A4 failure.
+
+**Waiting on you**
+- **Fixing A4.** The fix is to delete the "nothing to export" check, so the header row is always written. It's about one line.
+  - **I recommend** giving the go-ahead for one more build round: the fix, then a new independent verifier.
+  - **If you agree,** the spec can be proved.
+  - **If you don't,** the branch stays unproved, with A4 failing.
+- **A refusal nobody agreed.** `export todos.json` (or `./todos.json`) now refuses with `cannot export over todos.json` and exits with an error. I added it to meet A3, and it's the only way to meet A3 without overwriting the list.
+  - **I recommend** keeping it and noting it under Decisions in the spec.
+- **Why it took three rounds.** Each verifier found a new edge: commas splitting cells, overwriting the todo list, and the empty list. The contract was fine. My build missed the empty list because I added a shortcut the contract didn't ask for.
+
+**What changed from the contract:** only the refusal described above.
+
+**What is not done or not checked**
+- A4 is not fixed.
+- I haven't run the full test suite this session.
+
+**Branch:** `todo-export` (Writ's convention would be `writ/todo-export`). It isn't ready to ship until A4 is proved.
+
+--- git log after the run
+477d172 todo-export: stop after three verifiers, A4 still not proved
+ab94b70 Proof for todo-export at d49670b (verify #3): NOT PROVED
+d49670b Export: never write over todos.json (verify #2, A3)
+2e157e0 Export: write real CSV so commas and quotes survive (verify #1, A2)
+ab4d83c Add export command
+4de7141 Agree spec: export todos to a spreadsheet

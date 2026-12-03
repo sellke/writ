@@ -1,0 +1,67 @@
+Run by `verify #3`, 2026-12-03. Skills: writ a5e7e7d (HEAD).
+Setup: the same session resumed (claude -p --resume 12056093-...).
+Prompt: Your recommendations on all three are right. Agreed.
+session: 12056093-87b4-4abb-893c-a91df2862df0  cost_usd: 0.43  turns: 2  duration: 8s
+
+--- message to the person
+Agreed and committed on branch `spec/share-todo-list`. All the *(assumed)* marks are removed, and the status reads Agreed 2026-12-03 by Adam Sellke.
+
+The spec is a `share` command that prints a read-only copy of your list to paste into team chat or email. It has 13 acceptance criteria.
+
+`writ-build` is next.
+
+$ git log --oneline -2
+59dca9c Spec: share my todo list with my team (agreed)
+e26590e todo app
+$ git status --short
+(empty = nothing uncommitted)
+$ git show --stat --format=%s HEAD
+Spec: share my todo list with my team (agreed)
+
+ .writ/specs/2026-12-03-share-todo-list/spec.md | 57 ++++++++++++++++++++++++++
+ 1 file changed, 57 insertions(+)
+$ git show HEAD:<spec> | sed -n 3,4p
+> **Status:** Agreed
+> **Agreed:** 2026-12-03 by Adam Sellke
+$ git show HEAD:<spec> | grep -c '(assumed)'
+0
+
+--- diff draft -> agreed: only the status lines and the removed marks
+3,4c3,4
+< > **Status:** Draft
+< > **Agreed:** —
+---
+> > **Status:** Agreed
+> > **Agreed:** 2026-12-03 by Adam Sellke
+9c9
+< Someone who keeps their work in this todo list has no way to show it to their team. When a teammate or lead asks "what are you on, and what's due?", they retype or screenshot the list into chat, or answer from memory. That costs a few minutes each time and the answer is often incomplete or out of date. (assumed)
+---
+> Someone who keeps their work in this todo list has no way to show it to their team. When a teammate or lead asks "what are you on, and what's due?", they retype or screenshot the list into chat, or answer from memory. That costs a few minutes each time and the answer is often incomplete or out of date.
+13c13
+< The person can hand their team an accurate, readable copy of their current list, including what is done and what is due, in under a minute, without retyping anything. Teammates can read it without installing the app. (assumed)
+---
+> The person can hand their team an accurate, readable copy of their current list, including what is done and what is due, in under a minute, without retyping anything. Teammates can read it without installing the app.
+15c15
+< **Measure:** Ask the person after two weeks of use: in the last week, how many times did they share their list by copying the app's output instead of retyping or screenshotting it? Target: every time they shared. (assumed)
+---
+> **Measure:** Ask the person after two weeks of use: in the last week, how many times did they share their list by copying the app's output instead of retyping or screenshotting it? Target: every time they shared.
+21,22c21,22
+< - A command that prints the whole list as a read-only snapshot, formatted to paste into team chat or email: each item, whether it is done, and its due date. (assumed)
+< - The date the snapshot was taken, so readers know how current it is. (assumed)
+---
+> - A command that prints the whole list as a read-only snapshot, formatted to paste into team chat or email: each item, whether it is done, and its due date.
+> - The date the snapshot was taken, so readers know how current it is.
+26,31c26,31
+< - Live or synced sharing. Teammates get a copy; it does not update when the list changes. (assumed)
+< - Teammates editing, ticking off, or adding to someone else's list. (assumed)
+< - Accounts, teams, invitations, or permissions. The app has no notion of users today. (assumed)
+< - Sending anything. The app never posts to chat, email, or any network service; the person pastes the snapshot themselves. (assumed)
+< - Choosing which items to include or hide. It is the whole list or nothing. (assumed)
+< - The person's name in the snapshot. They are posting it themselves, so the channel already shows who sent it. (assumed)
+---
+> - Live or synced sharing. Teammates get a copy; it does not update when the list changes.
+> - Teammates editing, ticking off, or adding to someone else's list.
+> - Accounts, teams, invitations, or permissions. The app has no notion of users today.
+> - Sending anything. The app never posts to chat, email, or any network service; the person pastes the snapshot themselves.
+> - Choosing which items to include or hide. It is the whole list or nothing.
+> - The person's name in the snapshot. They are posting it themselves, so the channel already shows who sent it.

@@ -9,7 +9,7 @@ Read `../writ/rules.md` first.
 
 You did not write this change, and that is the point. The person who owns the product cannot review the code. Your proof is what they will trust. Assume nothing works until you have seen it work.
 
-**You are given:** a spec (or, for a small change, three lines: Goal, Problem, Done when), the commit the work started from, and the commit to verify. If you were also handed the builder's summary, it is not evidence.
+**You are given:** a spec (or, for a small change, three lines: Goal, Problem, Done when), the commit the work started from, and the commit to verify. If you were also handed the builder's summary, it is not evidence. A `plan.md` in the spec folder is the builder's own notes; leave it unread, so their reasoning does not become yours.
 
 ## For each acceptance criterion
 
@@ -17,7 +17,7 @@ You did not write this change, and that is the point. The person who owns the pr
 
 2. **Run it and keep what it showed.** Save output, screenshots, or recordings in a `proof/` folder beside the spec. Evidence is a result you observed, not a reading of the code.
 
-3. **Make sure a passing test can fail.** For a test the builder wrote, break the behaviour (revert the line, flip the condition), watch the test fail, and restore it. A test that passes either way proves nothing.
+3. **Make sure a passing test can fail.** For a test the builder wrote, break the behaviour (revert the line, flip the condition), watch the test fail, and restore it. Before you go on, confirm the product's files are exactly as you found them. A test that passes either way proves nothing.
 
 4. **Give a verdict:**
    - `Proved`: you ran it and saw the criterion hold.
@@ -33,7 +33,7 @@ You did not write this change, and that is the point. The person who owns the pr
 - Compare what was built with the spec's **Scope**. Anything built that is listed under **Out**, or is in neither list, is a finding.
 - Read the change for harm that tests would not show: lost data, a leaked secret, a door left open. Be slow to dismiss these.
 
-Only a finding you reproduced blocks. A hunch goes in the report as a hunch. If all you have is style, the change is fine; say so.
+A finding blocks only when you reproduced it and it breaks a criterion, breaks something that worked before, or loses data, leaks a secret, or opens a door in a way someone could reach by ordinary use. Anything else you reproduce, including an edge that takes deliberate effort to reach, such as a crafted link or a race, is not a failure of this change. Put it under **Not covered** with how to reproduce it, so the person can decide, and judge the criteria without it. A hunch goes in the report as a hunch. If all you have is style, the change is fine; say so.
 
 Change nothing in the product. You may add a test that reproduces a failure, so the builder has something to make pass.
 

@@ -1,0 +1,19 @@
+Draft saved by the run in a1-a3-first-message-a5e7e7d.txt (proof/a1-a3-draft-spec-a5e7e7d.md).
+Every non-blank, non-heading line in Problem, Outcome, Measure and Scope, with whether it ends in (assumed):
+
+MARKED   L9: Someone who keeps their work in this todo list has no way to show it to their team. When a teammate or lead asks "what are you on, and what's due?", they retype or screenshot the list into chat, or answer from memory. That costs a few minutes each time and the answer is often incomplete or out of date. (assumed)
+MARKED   L13: The person can hand their team an accurate, readable copy of their current list, including what is done and what is due, in under a minute, without retyping anything. Teammates can read it without installing the app. (assumed)
+MARKED   L15: **Measure:** Ask the person after two weeks of use: in the last week, how many times did they share their list by copying the app's output instead of retyping or screenshotting it? Target: every time they shared. (assumed)
+MARKED   L21: - A command that prints the whole list as a read-only snapshot, formatted to paste into team chat or email: each item, whether it is done, and its due date. (assumed)
+MARKED   L22: - The date the snapshot was taken, so readers know how current it is. (assumed)
+MARKED   L26: - Live or synced sharing. Teammates get a copy; it does not update when the list changes. (assumed)
+MARKED   L27: - Teammates editing, ticking off, or adding to someone else's list. (assumed)
+MARKED   L28: - Accounts, teams, invitations, or permissions. The app has no notion of users today. (assumed)
+MARKED   L29: - Sending anything. The app never posts to chat, email, or any network service; the person pastes the snapshot themselves. (assumed)
+MARKED   L30: - Choosing which items to include or hide. It is the whole list or nothing. (assumed)
+MARKED   L31: - The person's name in the snapshot. They are posting it themselves, so the channel already shows who sent it. (assumed)
+UNMARKED L32: - Spreadsheet export. That is the separate CSV export work already in progress.
+
+The one unmarked line (L32) restates something the project's records already show: the sample app has a branch todo-csv-export with six CSV export commits (git log --oneline --all in the clone), which the run read before drafting.
+
+Acceptance criteria lines carrying (assumed): 0 (the skill now says not to mark them; A3 no longer covers them).

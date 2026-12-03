@@ -9,11 +9,13 @@ Read `../writ/rules.md` first.
 
 Shipping is where work leaves the building. Merging into the main branch and releasing belong to the person, and calling this skill is how they ask for both. When they call it by name or say "ship it", go the whole way, from pull request to release, without asking again. A narrower request covers only what it names: "open the PR" stops when the pull request is ready, "merge" stops after the merge, and "release" covers only the release.
 
-Stop early only for what the person alone can settle, such as a contract question, or for a blocker you cannot clear. Say which.
+Stop early only for what the person alone can settle, such as a contract question or a `Needs a person` item they have not looked at, or for a blocker you cannot clear. Say which.
 
 ## Open the pull request
 
 1. **Check it is ready.** The branch's spec should read `Status: Proved`, with a proof that covers the last change to the product. If the product changed since the proof, or there is no proof, have a fresh helper follow `../writ-verify/SKILL.md` first. A small change with no spec needs its verifier's verdict the same way.
+
+   **Taste before merge.** A criterion marked `Needs a person` is the person's to judge, and "ship it" does not say they judged it. Unless they have said they looked, list each one with what to look at, and ask once whether it is right. Open the pull request while you wait; merge only after they answer. Record the answer in the spec's **Decisions**, or in the pull request when there is no spec. Leave the verifier's **Proof** as it was written. If they say it is wrong, that is a contract question, not a merge.
 
 2. **Bring the branch up to date** with the main branch. Resolve conflicts yourself. If resolving one means choosing between two behaviours, that is a contract question for the person. Run the project's checks again afterwards.
 

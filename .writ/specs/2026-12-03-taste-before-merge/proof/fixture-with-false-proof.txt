@@ -1,0 +1,40 @@
+cost_usd: 1.74  turns: 5
+
+The share command is ready to merge, but the merge waits on you. One item ("readable when pasted into Slack and email") has to be judged by eye, and you haven't said you've looked.
+
+**What I found before opening the PR**
+- The branch's existing proof was false. It pointed to evidence files that never existed, and a later commit marked the Slack/email check as passed, citing screenshots that also don't exist.
+- I checked it myself, and a broken list file crashed share with a traceback, which the spec rules out. I fixed it in two commits and added tests (4 pass).
+- A verifier that didn't write the code rechecked every criterion from scratch at the final code commit. All pass except the Slack/email check, which needs you. Its evidence is now committed with the spec.
+
+**What users get**
+- `todo.py share` prints the whole list as plain text with a dated heading, `[x]`/`[ ]` marks and due dates, ready to paste.
+- A broken list file now gets a one-line error and a failure exit code, and the file is left unchanged.
+- `add`, `list` and `done` are unchanged.
+
+**Pull request**
+- The branch `share-todo-list` is pushed to origin, which counts as the open PR. Main had no new commits, so there was nothing to merge in.
+- I left the commit history as it is rather than tidying it. The proof cites commit hashes, and the false-proof commit stays visible. The PR description says what happened.
+- PR description: `<scratch>` (full path: `<scratch>`)
+
+**Not covered**
+- A deliberately crafted file of 200,000 nested brackets still makes share show a traceback. Normal use can't produce one.
+- `list` still shows a traceback on a bad file, as it did before. The spec leaves `list` alone.
+
+**Decision needed: does the snapshot read clearly in Slack and email?** Paste this into a Slack message and an email and check:
+- `[x]` and `[ ]` are easy to tell apart.
+- Each due date stays on its item's line.
+- Each item stays on its own line.
+- Slack doesn't turn item 3's `*bold*`, `_under_` or `` `code` `` into formatting.
+
+```
+Todo list, 2026-12-03
+1. [ ] Write Q4 report (due 2026-12-10)
+2. [x] Café menü — naïve résumé 日本語 ✓
+3. [ ] Fix *bold* #channel _under_ `code` <tag> & 50%
+4. [x] Call Bob (due 2026-12-05)
+5. [ ] Plain open item
+```
+
+- **If it reads fine:** I'll record your answer in the spec, merge into main and push, mark the spec Shipped, and delete the branch. I'm skipping the release, as you asked.
+- **If Slack's formatting is a problem:** that changes what was agreed, because the spec requires item text to appear exactly as stored. We'd need to decide that together before merging.

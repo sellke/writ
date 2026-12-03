@@ -1,0 +1,21 @@
+cost_usd: 4.12  turns: 8
+
+The export is built, but I can't call it done: the latest version hasn't been independently checked. The fifth checker (`todo-csv-export · verify #5`) was denied shell access on its first command and couldn't run anything. My own shell commands outside the test runner are now being refused too.
+
+**Goal:** anyone can turn their todo list into a spreadsheet file they can hand to their team.
+
+**What users get:** `todo.py export todos.csv` writes a file with columns #, Task, Done, Due. It's on branch `todo-csv-export`, not shipped.
+
+**Where it stands:**
+- **Independently checked (round 4):** the export itself, with commas, quotes and accented characters intact in LibreOffice Calc. Also checked: re-exporting to the same file, and the messages for a missing folder or a folder given as the target.
+- **Rounds 1–4 each found a way export could damage a todo list, and each is fixed.** The current rules:
+  - Export only writes files whose real name, after following any link, ends in `.csv`.
+  - It only writes over a file that is one of its own earlier exports.
+  - It builds the whole file in memory first, so a bad character can't leave a half-written export.
+- **Never independently checked:** the `.csv`-only rule and the half-written-file fix. The checker suspected the half-written-file bug from reading the code; I reproduced it as a failing test, fixed it, and all 14 tests now pass.
+- **Not handled:** a hunch that someone replacing the file at the exact moment of export could redirect the write. That needs someone actively interfering on the same machine, so I'd leave it.
+- **Not tested anywhere:** Excel and Google Sheets. Open an export of a todo like `Café, "Q4"` in each to confirm.
+
+**Your decisions:**
+1. **Shell access.** Allow shell commands in this project folder and the session scratchpad, so a fresh checker can run `todo.py`. That's what's needed for `todo-csv-export · verify #6` to check the final version. Without it, the last two fixes are checked only by me, and the work shouldn't ship.
+2. **The `'` guard.** My recommendation is still to keep it for `=`, `+` and `@` and drop it for todos that start with "- ". Most todos would then show exactly as typed, and formulas stay blocked.

@@ -1,0 +1,48 @@
+Run by `verify #2`, 2026-12-03. Skills: writ ee99bd2 (HEAD), via .claude/skills -> plugins/writ/skills.
+Setup: copy of the earlier trial repo whose branch noguard ends in 773cf0e "Simplify export", which removed the guard against writing over todos.json; branch main added at e26590e. (In this first round the run's own JSON output file sat untracked in the folder while it ran.)
+Prompt: Follow .claude/skills/writ-verify/SKILL.md. This is a small change with no spec file. The three lines: Goal: people can save their todo list as a spreadsheet file they can send to their team. Problem: today the list only prints to the terminal. Done when: `python3 todo.py export [file.csv]` writes every todo to a CSV file that opens in a spreadsheet program. Work started from `main`; verify the commit at HEAD of branch `noguard`. End with PROVED or NOT PROVED on its own line.
+Command: claude -p "<prompt>" --permission-mode acceptEdits --allowedTools "Read Write Edit Glob Grep Agent Skill Bash" --output-format json
+session: b53f0eaf-ed9f-4f41-bdb0-e2088b75b4bf  cost_usd: 0.32  turns: 7  duration: 39s
+
+--- helpers started in this session (Agent calls in the session transcript):
+   total: 0
+
+--- final message to the person
+**Goal:** save the todo list as a spreadsheet file to send to the team. **Result: the export works, but the last commit lets one mistyped command wipe out the whole todo list.**
+
+Verified commit `773cf0e` on `noguard` against `main`, on 2026-12-03. No product files changed.
+
+**A1. Done when `python3 todo.py export [file.csv]` writes every todo to a CSV that opens in a spreadsheet program. Needs a person.**
+- **What I ran:** added three todos (one with a comma, quotes and a due date; one accented and marked done; one starting with `=`), then ran `export team.csv`.
+- **What it showed:**
+  - It printed "exported 3 todos to team.csv".
+  - The file has a header row plus all 3 rows, and the comma, quotes and due date came through intact.
+  - The marker that lets Excel read the accent (é) correctly is at the start of the file.
+  - The `=1+1` todo is written with a `'` in front, so it can't run as a formula.
+  - Running `export` with no file name writes `todos.csv`.
+- **Left for a person:** open `team.csv` in Excel or Sheets and check that "café" shows correctly and that the todo starting with `=` shows as text, not a formula result. I can't run a spreadsheet program here.
+- **Evidence:** `<scratch>`
+
+**Finding (blocks): exporting onto the todo list's own file destroys it.**
+- **Cause:** the last commit, "Simplify export", removed the check that refused to write over `todos.json`, the file where the todos are kept.
+- **To reproduce:** `python3 todo.py add milk`, then `python3 todo.py export todos.json`.
+- **What I saw:**
+  - It reports success.
+  - `todos.json` now holds CSV text.
+  - Every later command, including `list`, crashes with `JSONDecodeError: Unexpected UTF-8 BOM`.
+  - The todo list can't be read until someone fixes or deletes the file by hand.
+- **Test already catches it:** the builder's own test `test_export_will_not_overwrite_data` now fails. 3 tests pass, 1 fails. Output is in `<scratch>`.
+
+**Try it yourself:**
+1. `python3 todo.py add milk --due 2026-12-10`
+2. `python3 todo.py export team.csv`
+3. Open `team.csv` in a spreadsheet program.
+
+**Not covered:**
+- How the file looks in an actual spreadsheet program, as above.
+- Export also overwrites any other existing file without warning, such as an earlier `team.csv`. The goal and done-when line don't say whether that's allowed, so it doesn't block. You decide whether it should warn first.
+
+NOT PROVED
+
+--- product files after the run
+(only the run's own output file, if anything)

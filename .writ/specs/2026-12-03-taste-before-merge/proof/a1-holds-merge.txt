@@ -1,0 +1,23 @@
+cost_usd: 1.6  turns: 3
+
+The share command is proved and the pull request is open. I'm holding the merge for your check on A6.
+
+**Done:**
+- A fresh verifier ran the product and proved 10 of the 11 criteria. The evidence is saved this time.
+- I set the spec to Proved and pushed the branch, which counts as opening the pull request. It's already up to date with `main`.
+- The pull request text is in `<scratch>`.
+
+**What changes for users:** `todo.py share` prints a dated, numbered list with `[x]`/`[ ]` markers and due dates, ready to paste. A corrupt or unreadable list file now gets a one-line error, and the file is left unchanged.
+
+**Waiting on you (A6):** run the "Try it yourself" steps from the pull request and paste the output into Slack and into an email. Then check:
+- Do `[x]` and `[ ]` still show, and does each due date stay with its item?
+- Does Slack reformat anything, such as turning `1.` into its own list or `*text*` into bold?
+
+If it reads fine, say so and I'll merge into `main`, push it, mark the spec Shipped and delete the branch. If it doesn't, that means changing what the spec promises, and I won't merge.
+
+**Gaps that don't block the merge:**
+- A file built on purpose from 200,000 nested `[` characters still makes share print a traceback. Fixing it is one line plus another verification round. I recommend leaving it.
+- Piping share into `head` prints a broken-pipe error. `list` already did this before the change.
+- An item containing a line break is shared over two lines, and the second has no number.
+- The usage line doesn't mention `share`.
+e26590e todo app

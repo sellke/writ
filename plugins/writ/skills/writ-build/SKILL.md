@@ -35,13 +35,15 @@ It will. Sort each surprise:
 - **Running something would settle it.** Run it.
 - **It changes the contract.** A criterion cannot be met as written, something in **Out** turns out to be needed, the outcome would not be reached, or the work is far larger than the contract implies: stop that part and ask the person one question. Say what you found, what you recommend, and what each choice costs. Keep building whatever the answer does not touch. Record the answer in **Decisions** and update the contract lines it changes.
 
+- **A fix that users would meet.** When fixing a finding would add or change something users run into, such as a refusal, a changed value, or a new limit, look for a fix they would not notice first. If there is none, that is a contract change. On a small change with no spec file, make the narrowest fix and list the new behaviour under **Waiting on you** instead of stopping.
+
 Do not quietly build something different from the contract, and do not quietly build more than it asks.
 
 ## Prove it
 
 1. Run the project's own checks: tests, build, and whatever lint or type checks it has. The whole suite, once, at the end. Fix what fails.
 2. Hand the work to a verifier that has not seen it. Start a fresh helper and tell it only this: follow `../writ-verify/SKILL.md` (give the full path) for this spec, from the commit you branched at to your latest commit. Do not pass your summary or your reasoning. If you can choose its model, use one at least as capable as the one that built the change.
-3. If it returns `NOT PROVED`, fix what it reproduced and send the new commit to another fresh verifier. After three rounds on the same criterion, stop and report honestly. Something in the contract or the approach is wrong, and the person needs to hear that.
+3. If it returns `NOT PROVED`, fix what it reproduced and send the new commit to another fresh verifier. After three verifiers in one build, start no fourth. Stop and report honestly what still fails. Something in the contract or the approach is wrong, and the person needs to hear that.
 4. When every criterion is `Proved` or `Needs a person`, set `Status: Proved` and commit the spec and its `proof/` folder.
 
 A verdict belongs to one commit. Committing the proof changes nothing in the product, so the verdict stands. If you change the product afterwards, get a new one.
@@ -52,7 +54,7 @@ Write for the person who owns the product:
 
 - **What works now,** as what their users can do. One line per acceptance criterion with its verdict.
 - **Try it yourself:** the steps from the proof.
-- **Waiting on you:** each `Needs a person` criterion with what to look at, and any open contract question.
+- **Waiting on you:** each `Needs a person` criterion with what to look at, any open contract question, and anything users will now meet that nobody asked for, such as a refusal, a limit, or a changed value, so the person can keep it or drop it. Report these here even when they work as intended.
 - **What changed from the contract,** and why.
 - **What is not done or not checked.**
 - The branch name, and that calling `writ-ship` when they are ready opens the pull request, merges it, and releases it. "Open the PR" stops at the pull request.

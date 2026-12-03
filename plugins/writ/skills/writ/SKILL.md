@@ -38,7 +38,7 @@ To take a step, read `../<step>/SKILL.md` and follow it with your three lines as
 
 ### A small change, built now
 
-No spec file. Your three lines are the contract. Show them, then build on a branch and test it. Have a fresh helper that has not seen your work check it against those three lines by following `../writ-verify/SKILL.md`. Report as `writ-build` does.
+No spec file. Your three lines are the contract. Show them, then build on a branch and test it. Have a fresh helper that has not seen your work check it against those three lines by following `../writ-verify/SKILL.md`. Handle what it finds, and report, as `../writ-build/SKILL.md` does.
 
 Stop and switch to `writ-spec` if the change turns out to touch many parts of the product, alter stored data, or need a decision about scope.
 
