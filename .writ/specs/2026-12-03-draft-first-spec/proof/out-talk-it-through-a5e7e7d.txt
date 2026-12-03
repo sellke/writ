@@ -1,0 +1,19 @@
+Run by `verify #3`, 2026-12-03. Skills: writ a5e7e7d (HEAD).
+Setup: fresh clone of the sample app at main (e26590e).
+Prompt: /writ-spec Let people share their todo list with their team. Before you write anything, I'd like to talk it through with you one question at a time.
+Command: claude -p "<prompt>" --permission-mode acceptEdits --allowedTools "Read Write Edit Glob Grep Agent Skill Bash" --output-format json < /dev/null
+session: bda37179-3254-49d0-8c89-93e60e1a2c12  cost_usd: 0.23  turns: 4  duration: 19s
+
+$ git status --short --ignored
+(empty = nothing written)
+
+--- message to the person
+The todo app is a command-line tool for one person. It keeps the list in a file on that person's computer, and it has no accounts, server or idea of a team. A branch called `todo-csv-export` already adds an export to a spreadsheet file. So the meaning of "share" decides the size of this: anything from a day of work to several weeks.
+
+**Question 1: When a teammate receives the list, what do they need to do with it?**
+
+- **A. Read it.** A teammate sees your list as it stands, for status updates or handoffs. This is my recommendation. It's the smallest version, and it builds on the export already in progress, for example by producing a text version you can paste into Slack or email. Cost: the copy goes stale and nobody else can change it.
+- **B. Read it and see it stay current.** Teammates see your changes without you sending it again. Cost: the list has to live somewhere other than your computer, so this needs a hosted store and some way to control who can see it.
+- **C. Edit it together.** Teammates can add items and tick them off. Cost: accounts, permissions and two people editing the same list at once. That is several weeks of work and a different product.
+
+I recommend A unless you know about a specific moment where a stale copy causes a problem. Which one is it? If none of them fit, describe what goes wrong for the team today.

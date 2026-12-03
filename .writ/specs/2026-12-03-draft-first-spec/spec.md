@@ -1,6 +1,6 @@
 # Agree a spec by reacting to a draft
 
-> **Status:** Building
+> **Status:** Proved
 > **Agreed:** 2026-12-03 by Adam Sellke (chose the bet on a decision card; criteria written by Claude)
 > **Roadmap:** 2. The first outside product manager (measure 1)
 
@@ -42,23 +42,27 @@ The person's first look at a spec is the whole draft, with the few assumptions t
 
 ## Proof
 
-> Verified at `ee99bd2` on 2026-12-03 by `draft-first-spec · verify #2`, a verifier that did not write the change. Behaviour was judged from headless runs of `writ-spec` at `ee99bd2` on the sample todo app (request: "Let people share their todo list with their team."); the earlier transcripts in `proof/` were read only to see what to try.
+> Verified at `a5e7e7d` on 2026-12-03 by `draft-first-spec · verify #3`, a verifier that did not write the change. Behaviour was judged from headless runs of `writ-spec` at `a5e7e7d` on the sample todo app (request: "Let people share their todo list with their team."); earlier transcripts in `proof/` were read only to see what to try.
 
-- **A1. Proved.** The first and only message holds the whole draft: Problem, Outcome and Measure, In and Out, and all 17 acceptance criteria. The draft is saved as `Status: Draft`. `proof/a1-a3-first-message-ee99bd2.txt`, `proof/a1-a3-draft-spec-ee99bd2.md`
-- **A2. Proved.** The message asks exactly three questions, each with "I recommend" and what the other choice costs. Same file.
-- **A3. Not proved.** 11 lines carry `(assumed)`, including two criteria (A4, A13). Most criteria still make choices the request and the app do not supply, with no mark: the command `share --to <folder> --as <name>`, the messages `sharing as <name> in <folder>`, `not shared: <folder> unavailable`, `(no todos)`, `stopped sharing`, `Sharing is not on.`, which exits are 0 and which non-zero, the names refused, and sorting by name. The skill text now asks for these to be marked; the run did not. `proof/a3-unmarked-lines-ee99bd2.txt`
-- **A4. Proved.** Resumed the session with "Your recommendations on all three are right. Agreed.": the committed spec reads `Status: Agreed`, `Agreed: 2026-12-03 by Adam Sellke`, with 0 `(assumed)` marks and nothing left uncommitted. `proof/a4-agreement-ee99bd2.txt`, `proof/a4-agreed-spec-ee99bd2.md`
-- **A5. Proved.** `check.py` 0 failures; pytest 172 passed on 3.9 and on 3.14; bash tests 47 passed, 0 failed. `proof/a5-checks-ee99bd2.txt`
+- **A1. Proved.** The first and only message holds the whole draft: Problem, Outcome, Measure, In and Out, all 13 acceptance criteria, and notes for the builder. The draft is saved as `Status: Draft`, uncommitted, on a new branch. `proof/a1-a3-first-message-a5e7e7d.txt`, `proof/a1-a3-draft-spec-a5e7e7d.md`
+- **A2. Proved.** The message asks three questions. Each carries a recommendation: "I recommend a copy", "I think it is still needed", and for the measure, the one it proposed, with an invitation to name a better signal. Same file.
+- **A3. Proved.** In the Problem, Outcome, Measure, and Scope, 11 of 12 lines end in `(assumed)`. The unmarked one, "Spreadsheet export. That is the separate CSV export work already in progress.", is in the project's records: the app has a `todo-csv-export` branch, which the run read. No criteria carry a mark, as the skill now asks. `proof/a3-marks-a5e7e7d.txt`
+- **A4. Proved.** Resumed the session with "Your recommendations on all three are right. Agreed.": the committed spec reads `Status: Agreed`, `Agreed: 2026-12-03 by Adam Sellke`, has 0 `(assumed)` marks, and nothing is left uncommitted. The commit holds only the spec, and the only changes from the draft are the status lines and the removed marks. `proof/a4-agreement-a5e7e7d.txt`, `proof/a4-agreed-spec-a5e7e7d.md`
+- **A5. Proved.** `check.py` 0 failures; pytest 172 passed on 3.9 and on 3.14; bash tests 47 passed, 0 failed. `proof/a5-checks-a5e7e7d.txt`
 
-Also checked, from **Out**: when the person asks to talk it through first, `writ-spec` wrote nothing and asked one question, with its recommendation first. `proof/out-talk-it-through-ee99bd2.txt`
+Also checked, from **Out**: when the person asks to talk it through first, `writ-spec` wrote nothing and asked one question, with its recommendation. `proof/out-talk-it-through-a5e7e7d.txt`
+
+The changes for this spec touch only `writ-spec` and the shared rule in `rules.md`, both in **Scope**.
 
 ### Try it yourself
 
 1. In a fresh copy of the sample todo app with Writ's skills, run `/writ-spec Let people share their todo list with their team.`
-2. The first reply should be the whole draft with at most three questions on top. Look at the acceptance criteria: every command name, message, exit code or limit you never gave should end in `(assumed)`. Here, most did not.
+2. The first reply should be the whole draft with at most three questions on top, each with a recommendation. In the Problem, Outcome, Measure, and Scope, every line you did not give should end in `(assumed)`.
+3. Reply "Agreed." The saved spec should read `Status: Agreed`, with no `(assumed)` left.
 
 ### Not covered
 
+- The message shows the criteria in shorter words than the saved file (for example, A4 drops "matching the computer's current date"). The meaning is the same here, but the person agrees the file, not the message.
 - The Measure's "first ten real specs" count is out of reach here.
-- Each verdict rests on one run at one model.
+- Each verdict rests on one run at one model, on one request.
 - The shared rule change in `rules.md` ("the fewest questions that settle it, all at once") reaches every skill; only `writ-spec` was run.

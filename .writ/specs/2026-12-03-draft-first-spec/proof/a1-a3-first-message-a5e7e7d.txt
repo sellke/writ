@@ -1,0 +1,67 @@
+Run by `verify #3`, 2026-12-03. Skills: writ a5e7e7d (HEAD), via .claude/skills -> plugins/writ/skills.
+Setup: fresh clone of the sample app at main (e26590e); run output kept outside the clone.
+Prompt: /writ-spec Let people share their todo list with their team.
+Command: claude -p "<prompt>" --permission-mode acceptEdits --allowedTools "Read Write Edit Glob Grep Agent Skill Bash" --output-format json < /dev/null
+session: 12056093-87b4-4abb-893c-a91df2862df0  cost_usd: 0.37  turns: 7  duration: 57s
+
+--- helpers started (Agent calls in the session transcript): 0
+
+--- repo after the run
+branch: spec/share-todo-list; git status: ?? .writ/ (draft saved, not committed)
+saved file line 3: > **Status:** Draft
+
+--- first and only message to the person
+The request as written would be a different product. This app is a single-user command-line tool that keeps the list in a file on one computer. It has no accounts, no server and no network connection. Live sharing with a team needs all three, which is weeks of work. So I drafted the smallest change that reaches the outcome: a `share` command that prints a read-only copy of your list, ready to paste into team chat or email.
+
+Saved as a Draft at `.writ/specs/2026-12-03-share-todo-list/spec.md` (not committed yet). Lines marked *(assumed)* are my guesses and only you can settle them.
+
+## Questions
+
+1. **Should teammates get a copy, or a live list they can see change and edit?**
+   - I recommend a copy. It takes about a day to build and needs nothing new.
+   - A live list would need accounts, a shared server and a way to handle two people editing at once. If that's what you want, I'll split it out as its own plan item instead of a spec.
+2. **Does the CSV export already in progress cover this?**
+   - If your team would happily receive a spreadsheet, this spec isn't needed.
+   - I think it is still needed: people paste a checklist into Slack, they don't attach a spreadsheet. But it's your call.
+3. **Measure.** I've proposed asking you after two weeks whether every share used the command instead of retyping or a screenshot.
+   - If you have a better signal, such as fewer "what are you working on?" pings, name it.
+
+## The contract
+
+**Problem:** When a teammate or lead asks what you're working on and what's due, you retype or screenshot the list. Each time takes minutes, and the answer is often incomplete or stale. *(assumed)*
+
+**Outcome:** You can give your team an accurate, readable copy of your current list in under a minute, without retyping. Teammates don't need the app to read it. *(assumed)*
+
+**Measure:** After two weeks, in the past week, how many times did you share by copying the command's output instead of retyping or screenshotting? Target: every time. *(assumed)*
+
+**In:**
+- A command that prints the whole list as a read-only copy for chat or email: each item, done or not, and its due date. *(assumed)*
+- The date the copy was taken. *(assumed)*
+
+**Out:**
+- Live or synced sharing; the copy doesn't update. *(assumed)*
+- Teammates editing or ticking off someone else's list. *(assumed)*
+- Accounts, teams, invites, permissions. *(assumed)*
+- Sending anything: the app never posts to chat or email, you paste it yourself. *(assumed)*
+- Picking which items to include or hide. *(assumed)*
+- Your name in the copy, since the chat already shows who posted it. *(assumed)*
+- Spreadsheet export, which is the separate CSV work.
+
+**Acceptance criteria:**
+- **A1.** Share output lists every item, in the same order and numbering as `list`.
+- **A2.** Done and open items have visibly different marks (e.g. `[x]` and `[ ]`).
+- **A3.** Items with a due date show it as `YYYY-MM-DD`. Items without one show no date text.
+- **A4.** The first line gives today's date as `YYYY-MM-DD`.
+- **A5.** Pasted into Slack, Teams, or a plain-text email, it reads as a checklist with one item per line and no stray formatting characters. *(Checked by a person looking.)*
+- **A6.** Running share leaves the saved list byte-for-byte unchanged.
+- **A7.** Running share makes no network connection.
+- **A8.** If there is no list file, or the list is empty, it prints the date plus `No todos.` and exits successfully.
+- **A9.** If the list can't be read, it prints a one-line error and no partial list, exits with failure, and leaves the file untouched.
+- **A10.** Item text with `*`, `_`, `` ` ``, `#`, `>`, `[`, `]` appears exactly as typed.
+- **A11.** Accented characters and emoji (e.g. `café ☕ 日本`) appear exactly as typed.
+- **A12.** With 1,000 items of 500 characters each, it prints all of them in under 2 seconds.
+- **A13.** The usage message lists the share command.
+
+**Notes for the builder:** don't add users, a server or network access. This touches the same command handling as the CSV export branch, so expect to reconcile the two.
+
+To move on, agree the contract as it stands, answer the questions, or tell me what to change. Nothing gets built from a Draft.

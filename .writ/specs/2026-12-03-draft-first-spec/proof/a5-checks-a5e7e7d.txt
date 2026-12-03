@@ -1,0 +1,19 @@
+Run by `verify #3`, 2026-12-03, at writ a5e7e7d, from /home/user/writ.
+
+$ python3 scripts/check.py
+pass
+check: 11 skills, 610 lines of skill text, 0 failures
+check exit 0
+$ uv run --isolated --python 3.9 --with pytest pytest -q
+........................................................................ [ 83%]
+............................                                             [100%]
+172 passed in 1.94s
+$ uv run --isolated --python 3.14 --with pytest pytest -q
+........................................................................ [ 83%]
+............................                                             [100%]
+172 passed in 1.79s
+$ for t in scripts/tests/test_*.sh ...
+bash test files passed 1 failed 0
+
+$ bash scripts/tests/test_install.sh | tail -1
+47 passed, 0 failed
