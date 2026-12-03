@@ -1,6 +1,6 @@
 ---
 name: writ-spec
-description: Agree what will be built before anything is built - the problem, the outcome and its measure, what is in and out, and the acceptance criteria - and write it as one spec file the person signs off on. Also changes an agreed spec. Use for any capability users will rely on. Part of Writ.
+description: Agree on what will be built before anything is built - the problem, the outcome and its measure, what is in and out, and the acceptance criteria - and write it as one spec file the person signs off on. Also changes an agreed-on spec. Use for any capability users will rely on. Part of Writ.
 ---
 
 # Writ spec
@@ -33,16 +33,16 @@ The spec is a contract between the person and whoever builds. It says what and w
 
 3. **Second reader, if set up.** If `../writ-jev/jev.py` exists, run `python3 <its path> contract <spec path>`. Each `flag` line names something a careful reader would stumble on. Fix the wording where the fix is obvious and keep the rest as questions for the person. `off` means it is not set up. Carry on, and do not mention it to the person.
 
-4. **Show the person the whole contract** in the conversation. Put at most three questions on top: the assumptions that would change the contract most if they are wrong, and anything the second reader raised. Give your recommendation for each. Ask them to agree the contract as it stands, answer the questions, or change it. They react to a draft; they do not have to write one. Nothing gets built from a Draft.
+4. **Show the person the whole contract** in the conversation. Put at most three questions on top: the assumptions that would change the contract most if they are wrong, and anything the second reader raised. Give your recommendation for each. Ask them to agree to the contract as it stands, answer the questions, or change it. They react to a draft; they do not have to write one. Nothing gets built from a Draft.
 
    If the person asks to talk it through instead, do that: one question at a time, your recommendation first.
 
 5. **On their answers,** update the draft and show only what changed. Remove the `(assumed)` marks they have confirmed.
 
-6. **On agreement,** set `Status: Agreed` with the date and their name, remove any `(assumed)` marks left (agreeing the contract confirms them), and commit the file. Say that `writ-build` is next, and stop. Start building only if they asked for that in the same request.
+6. **On agreement,** set `Status: Agreed` with the date and their name, remove any `(assumed)` marks left (agreeing to the contract confirms them), and commit the file. Say that `writ-build` is next, and stop. Start building only if they asked for that in the same request.
 
-## Change an agreed spec
+## Change an agreed-on spec
 
 A contract can change. It cannot change silently.
 
-Show the person the exact lines that would change and what that does to work already done. When they agree the change, edit the spec and add a line to **Decisions**: the date, what changed, why, and who decided. If something is already built, say what has to be rebuilt or proved again.
+Show the person the exact lines that would change and what that does to work already done. When they agree to the change, edit the spec and add a line to **Decisions**: the date, what changed, why, and who decided. If something is already built, say what has to be rebuilt or proved again.

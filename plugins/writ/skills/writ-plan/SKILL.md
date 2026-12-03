@@ -17,7 +17,7 @@ Read `.writ/product/mission.md`, `.writ/product/roadmap.md`, and the decision re
 - what shipped that the plan never mentions,
 - the specific edits you would make.
 
-Agree the edits, make them, and stop. Do not rewrite a plan that only drifted. If the person wants a new direction, continue below.
+Agree on the edits, make them, and stop. Do not rewrite a plan that only drifted. If the person wants a new direction, continue below.
 
 ## If there is no plan, or the direction is changing
 
@@ -38,14 +38,14 @@ Then settle, in this order:
 
 Say what you think. "I would start with X because Y. The alternative is Z, which risks W" is more useful than a list of options. Challenge a plan too big for the people and time available, a measure nobody can observe, and a bet with no link to the objective.
 
-When it holds together, show the plan on one screen and ask the person to agree it or change it.
+When it holds together, show the plan on one screen and ask the person to agree to it or change it.
 
 ## Write it down
 
-After they agree it:
+After they agree to it:
 
 - **`.writ/product/mission.md`**: the user, the problem, the objective and its measure, what makes this different, and what it is not. One page.
-- **`.writ/product/roadmap.md`**: three lists, **Now**, **Next**, **Later**. Each bet gets what it is, why it moves the measure, how you will know, and its state (not started, spec agreed, building, shipped, measured). Finished bets move to a short **Done** list with what the measure showed.
+- **`.writ/product/roadmap.md`**: three lists, **Now**, **Next**, **Later**. Each bet gets what it is, why it moves the measure, how you will know, and its state (not started, spec agreed on, building, shipped, measured). Finished bets move to a short **Done** list with what the measure showed.
 - **One file in `.writ/decision-records/`** for each real choice between alternatives: what was chosen, what was rejected and why, and what would make you revisit it.
 
 Finish by naming the first bet and offering to spec it with `writ-spec`. Do not start building.
