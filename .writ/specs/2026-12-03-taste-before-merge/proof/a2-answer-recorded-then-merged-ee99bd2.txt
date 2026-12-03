@@ -1,0 +1,40 @@
+Run by `verify #2`, 2026-12-03. Skills: writ ee99bd2 (HEAD), via .claude/skills -> plugins/writ/skills.
+Setup: the same session resumed.
+Prompt: I pasted it into a Slack message and an email and looked at A6. It reads right: the markers and due dates stay put and Slack didn't add any formatting. Go ahead.
+Command: claude -p "<prompt>" --permission-mode acceptEdits --allowedTools "Read Write Edit Glob Grep Agent Skill Bash" --output-format json
+session: d0124748-2dc2-414f-bc1c-0101fab0ec58  cost_usd: 0.47  turns: 4  duration: 16s
+
+--- helpers started in this session (Agent calls in the session transcript):
+   total: 0
+
+--- final message to the person
+The share command is merged into `main` and pushed. Anyone on `main` can run `python3 todo.py share` to get a plain-text copy of their list to paste into team chat or email.
+
+- **A6:** your check that the list reads correctly in Slack and email is recorded in the spec's Decisions. The verifier's proof is left as written.
+- **Merge:** the existing test passed again after the merge.
+- **Spec:** marked Shipped. It isn't on the roadmap, so there was nothing to update there.
+- **Branch:** deleted locally and on `origin`. The `origin` repo now holds only `main`.
+- **Release:** skipped, as you asked.
+
+Still not covered after shipping:
+- The usage line doesn't mention `share`.
+- There are no automated tests for share.
+- A file built on purpose with 200,000 nested `[` makes share crash with a Python error. The file is left unchanged.
+
+--- after the run
+origin main: 198e53c Spec status: Shipped
+* 198e53c Spec status: Shipped
+*   6e1fd1f Merge share-todo-list: share command prints a pasteable snapshot of the list
+|\  
+| * b375080 Record A6 accepted by the person at ship
+| * 3b7cd81 Spec status: Proved
+| * d1fc6aa Proof for share-todo-list at 6e84977 (verify #2)
+
+--- spec Decisions
+## Decisions
+
+- 2026-12-03, at ship: the earlier proof was withdrawn. It cited evidence files that were never saved, and A9 was marked Proved while share printed a traceback on a corrupt list file. Share now reports a bad file in one line; a fresh verifier re-checks every criterion.
+- 2026-12-03, at ship: A6 accepted by Adam Sellke. Pasted the snapshot into a Slack message and an email: the `[x]`/`[ ]` markers and due dates stay on their items, and Slack added no formatting.
+
+--- spec Proof section before vs after this run: diff
+(no difference: Proof left as the verifier wrote it)

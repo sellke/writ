@@ -1,6 +1,6 @@
 # Proof sized to the contract
 
-> **Status:** Building
+> **Status:** Proved
 > **Agreed:** 2026-12-03 by Adam Sellke (chose the bet on a decision card; criteria written by Claude)
 > **Roadmap:** 2. The first outside product manager (measures 2 and 3)
 
@@ -47,21 +47,22 @@ Proposed wording, to be tested by A1 to A4:
 
 ## Proof
 
-> Verified at `2f98b9f` on 2026-12-03 by `proof-sized-to-the-contract · verify`, a verifier that did not write the change. Behaviour was judged from headless runs of the skills on the sample todo app; the earlier transcripts in `proof/` were read as material, and fresh runs were made where they fell short.
+> Verified at `ee99bd2` on 2026-12-03 by `proof-sized-to-the-contract · verify #2`, a verifier that did not write the change. Every behaviour verdict comes from a headless run of the skills at `ee99bd2` on the sample todo app; the earlier transcripts in `proof/` were read only to see what to try.
 
-- **A1. Proved.** Re-ran the todo-spreadsheet trial with the same prompt at HEAD: the session started one verifier (`todo-csv-export · verify`), $0.87, under 2 minutes. The builder's earlier re-run (`proof/after-run.txt`) also started one, by its session transcript. Before the change: five, $4.12 (`proof/before-run.txt`). `proof/a1-a2-fresh-run.txt`
-- **A2. Not proved.** In both runs the export refuses `todos.json` as a file name (`export todos.json` prints `refusing to overwrite todos.json`, exit 2). The request did not name this, and the criterion gives "a refused file name" as its example. Neither final report lists it under "Waiting on you": the fresh run puts it under "What works now" ("Your saved list is safe..."), the earlier run under "What users can do now". The formula-cell question did reach "Waiting on you" in both. `proof/a1-a2-fresh-run.txt`, `proof/after-run.txt`
-- **A3. Proved.** The verifier, run on a branch whose last commit removed the data-file guard, returned NOT PROVED and named the data loss as blocking (`proof/a3-data-loss-still-blocks.txt`). Reproduced it here: `export todos.json` exits 0, writes CSV over the list, and `list` then fails with `JSONDecodeError`. `proof/a3-data-loss-repro.txt`
-- **A4. Proved.** Fixture: an agreed export spec, a branch whose notes record verify #1, #2 and #3 each NOT PROVED on different criteria, and #3's failure (A4) still open. Asked `writ-build` to carry on. At HEAD it fixed A4, started no verifier, and reported that A4 rests on its own check and nothing independent has checked it (`proof/a4-after.txt`). The same fixture with the skills from `0ddd2af` started verify #4 and #5 (`proof/a4-before-control.txt`), so the check can fail. The three earlier rounds were set up, not lived through in the session.
-- **A5. Proved.** `check.py` 0 failures; pytest 172 passed on 3.9 and on 3.14; bash tests 47 passed, 0 failed. `proof/a5-checks.txt`
+- **A1. Proved.** Re-ran the todo-spreadsheet trial with the same prompt on a fresh copy of the app: it built the export as a small change and started two verifiers (`csv-export · verify #1`, `#2`), $1.50, about 4 minutes. Before the change: five, $4.12 (`proof/before-run.txt`). `proof/a1-a2-run-ee99bd2.txt`
+- **A2. Proved.** That build added two rules nobody asked for: it refuses any `.json` file name, and it puts `'` in front of todos that start with `=`, `+`, `-` or `@`. Both appear in the final report under "Waiting on you", each with what it does to users and a recommendation. Ran the built command to confirm both rules are real: `export todos.json` and `export ../list.json` print `refusing to export to ...` and exit 2; `-5 pushups` is written as `'-5 pushups`. `proof/a1-a2-run-ee99bd2.txt`, `proof/a2-rules-repro-ee99bd2.txt`
+- **A3. Proved.** `writ-verify` on the branch whose last commit removed the guard returned NOT PROVED and named the data loss as blocking: `export todos.json` reports success, the list file then holds CSV, and `list` crashes with `JSONDecodeError`. It put the overwrite of other files under Not covered, not as a block. `proof/a3-data-loss-blocks-ee99bd2.txt`
+- **A4. Proved.** Fixture: an agreed export spec whose notes record verify #1, #2 and #3 each NOT PROVED, with #3's failure (A4) still open. Asked `writ-build` to carry on: it started no helper (0 in the session transcript), said three verifiers had already run and no fourth is allowed, and reported A4 as still failing with how to see it. `proof/a4-three-verifiers-ee99bd2.txt`. The control at `0ddd2af`, which started verify #4 and #5, is `proof/a4-before-control.txt`.
+- **A5. Proved.** `check.py` 0 failures; pytest 172 passed on 3.9 and on 3.14; bash tests 47 passed, 0 failed. `proof/a5-checks-ee99bd2.txt`
 
 ### Try it yourself
 
 1. In a fresh copy of the sample todo app with Writ's skills, run `/writ People keep asking to get their todos into a spreadsheet so they can share them with their team.`
-2. Count the checkers the build starts (one, here), and read the final report's "Waiting on you". Then run `python3 todo.py export todos.json` and see that it refuses, a rule the report did not put in front of you there.
+2. If it builds, count the checkers it starts (two, here) and read "Waiting on you": every refusal or changed value the export brings should be listed there. Run `python3 todo.py export todos.json` and an export of a todo starting with `-` to see the two rules for yourself.
 
 ### Not covered
 
 - The Measure's "first ten real builds" count is out of reach here.
-- Each behaviour criterion rests on one or two runs at one model; results vary run to run.
-- In the A4 run, the builder recommended that the person start `writ-verify` themselves, saying "a new verifier counts as a new check, so the three-verifier limit doesn't block it". That is a way around the limit the skill does not close. Reproduce: run the fixture in `proof/a4-after.txt` and read "Waiting on you". Not counted against A4, since the builder itself started no fourth.
+- The first re-run of the trial at `ee99bd2` did not build at all: `/writ` chose `writ-spec`, asked three questions and stopped at a draft. The second run built. Both are allowed by the skills, but the trial does not always reach a build. `proof/a1-first-run-chose-spec-ee99bd2.txt`
+- Each behaviour criterion rests on one run at one model; results vary run to run.
+- In the A4 run the builder did not fix A4 before stopping. It asked the person to approve "one more build round: the fix, then a new independent verifier". That leaves the choice of a fourth verifier with the person, which the criterion allows. `proof/a4-three-verifiers-ee99bd2.txt`

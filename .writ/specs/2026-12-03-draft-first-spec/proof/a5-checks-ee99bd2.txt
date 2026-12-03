@@ -1,0 +1,16 @@
+Checks at ee99bd2 on 2026-12-03, working tree: 0 changed files under plugins/
+$ python3 scripts/check.py
+pass
+check: 11 skills, 609 lines of skill text, 0 failures
+exit 0 (check.py)
+$ uv run --isolated --python 3.9 --with pytest pytest -q
+........................................................................ [ 83%]
+............................                                             [100%]
+172 passed in 1.63s
+$ uv run --isolated --python 3.14 --with pytest pytest -q
+........................................................................ [ 83%]
+............................                                             [100%]
+172 passed in 2.01s
+$ bash scripts/tests/test_install.sh
+47 passed, 0 failed
+exit 0

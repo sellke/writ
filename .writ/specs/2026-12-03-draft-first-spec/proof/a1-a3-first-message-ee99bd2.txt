@@ -1,0 +1,89 @@
+Run by `verify #2`, 2026-12-03. Skills: writ ee99bd2 (HEAD), via .claude/skills -> plugins/writ/skills.
+Setup: fresh clone of the sample app at main (e26590e). (In this first round the run's own JSON output file sat untracked in the folder while it ran.)
+Prompt: /writ-spec Let people share their todo list with their team.
+Command: claude -p "<prompt>" --permission-mode acceptEdits --allowedTools "Read Write Edit Glob Grep Agent Skill Bash" --output-format json
+session: ee9027ed-fd84-4a87-9bd2-60cdfdad5cdf  cost_usd: 0.44  turns: 7  duration: 76s
+
+--- helpers started in this session (Agent calls in the session transcript):
+   total: 0
+
+--- final message to the person
+The draft is saved as a Draft spec on a new branch, `share-todo-list`. Nothing gets built until you agree it.
+
+**Three questions that would change the most:**
+
+1. **Should teammates see a live list, or a copy you send them?** I recommend live. `todo.py list` already prints a copy anyone can paste into chat, so a "share" that only makes a copy adds almost nothing. A live list, kept in a folder the team already shares and updated on every `add` and `done`, does solve the standup problem. It takes about 2–3 days to build, compared with about half a day for a copy.
+2. **Should everything be shared, with no private todos?** I recommend yes for now. Private todos add a rule to every command, and you can add them later if people ask. The risk is that personal items in the list become visible to the team.
+3. **Do teammates need `todo.py` installed to read the lists?** I recommend yes. A plain-text version that anyone can open would mean keeping a second format in step with the first. If your team includes people who don't use the tool, say so, and I'll add a readable file as one more criterion.
+
+Agree the contract as it stands, answer the questions, or change any line.
+
+---
+
+# Share my todo list with my team
+
+> **Status:** Draft · **Roadmap:** none
+
+## Problem
+
+Someone who keeps their todos in `todo.py` works on a team, and their teammates can't see what they're working on or what's due *(assumed)*. The list lives only in a file on their own machine. Today they cope by reading it out at standup or retyping it into chat, and that copy is out of date after the next `add` or `done` *(assumed)*.
+
+## Outcome
+
+Teammates can see each person's current list, including what's done and what's due. They don't have to ask for it, and the owner doesn't have to do anything after the first setup.
+
+**Measure:** Two weeks after release, at least 3 people on one team have sharing turned on, and they say nobody reads out or retypes their list at standup any more *(assumed)*.
+
+## Scope
+
+**In:**
+- Turning sharing on once by naming a folder the team already shares and the name to share under *(assumed)*
+- Every later `add` and `done` also updates the shared copy *(assumed)*
+- One command that shows everyone's lists from that folder *(assumed)*
+- Turning sharing off, which also removes your shared copy *(assumed)*
+
+**Out:**
+- Controlling who can see the lists. Anyone who can open the folder can read them *(assumed)*
+- Editing a teammate's list, assigning todos, comments, notifications
+- Private todos. Once sharing is on, every todo is shared, done ones included *(assumed)*
+- Accounts, a server, or a website. Teammates read the lists with `todo.py` *(assumed)*
+- Sending the list to chat or email
+- Any change to `add`, `list`, or `done` for someone who never turns sharing on
+
+## Acceptance criteria
+
+**Setting up**
+- **A1.** When you run `todo.py share --to <folder> --as <name>` and the folder exists, your whole list appears in that folder under `<name>`. The command prints `sharing as <name> in <folder>` and exits 0.
+- **A2.** If the folder doesn't exist or can't be written to, `share` prints an error that names the folder and exits non-zero. Later commands don't try to share.
+- **A3.** If the name is empty or contains `/`, `\`, or `..`, `share` prints an error that names the problem and exits non-zero. Nothing is written to the folder.
+- **A4.** If a list under `<name>` already exists in that folder and this directory isn't the one sharing it, `share` prints `<name> is already taken in <folder>` and exits non-zero. That list is left unchanged *(assumed)*.
+- **A5.** After `share` succeeds, later commands run from the same directory keep sharing without the options being given again.
+
+**Staying current**
+- **A6.** After sharing is on, the next `todo.py team` run by any teammate shows each `add` or `done` you made.
+- **A7.** If the folder can't be reached during an `add` or `done`, the change is still saved to your own list. The command prints `not shared: <folder> unavailable` and exits 0.
+- **A8.** After a run that printed `not shared`, the next successful `add` or `done` brings the shared copy fully up to date, including the missed change.
+
+**Seeing the team**
+- **A9.** `todo.py team` prints one section per shared list, sorted by name. Each section is headed by the name and shows that person's todos in the same line format `list` uses.
+- **A10.** A shared list with no todos shows its name followed by `(no todos)`.
+- **A11.** If one file in the folder can't be read as a shared list, `team` still shows every other list, adds the line `<file>: could not be read`, and exits 0.
+- **A12.** If sharing isn't set up, `team` prints `Sharing is not set up. Run: todo.py share --to <folder> --as <name>` and exits non-zero.
+- **A13.** With 20 shared lists of 200 todos each, `team` finishes in under 2 seconds *(assumed)*.
+
+**Turning it off**
+- **A14.** `todo.py unshare` removes your shared list from the folder, prints `stopped sharing`, and exits 0. Later commands don't touch the folder.
+- **A15.** If sharing isn't on, `unshare` prints `Sharing is not on.` and exits 0.
+
+**Nothing else changes**
+- **A16.** For someone who never ran `share`, `add`, `list`, and `done` print exactly what they print today and create nothing outside the current directory.
+- **A17.** The shared copy holds only each todo's text, whether it's done, and its due date.
+
+## Notes for the builder
+
+- Two people may run commands on the same folder at the same moment. Each person writes only their own list, so nobody's todos should be lost.
+- "Share" is read here as ongoing visibility, not a one-off copy, because `list` already produces a copy.
+
+--- saved file: Status line and (assumed) count
+3:> **Status:** Draft
+(assumed) marks: 11

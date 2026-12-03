@@ -1,0 +1,41 @@
+Draft saved by writ-spec at writ ee99bd2 (a1-a3-draft-spec-ee99bd2.md). Request: "Let people share their todo list with their team."
+Project records: todo.py (add / list / done, one todos.json in the current folder, plain print messages, exit 2 on bad use); no mission, roadmap or other spec.
+
+--- lines that end in (assumed): 11
+9:Someone who keeps their todos in `todo.py` works on a team, and their teammates cannot see what they are working on or what is due (assume
+15:**Measure:** Two weeks after release, at least three people on one team have sharing turned on, and they report that nobody reads or rety
+21:- Turning sharing on once, by naming a folder the team already shares (a synced drive or a shared network folder) and the name to share u
+22:- Keeping the shared copy current: every `add` and `done` after that also updates the shared copy (assumed).
+23:- Showing everyone's lists from that folder in one command (assumed).
+24:- Turning sharing off, which also removes the owner's shared copy (assumed).
+28:- Deciding who can see the lists. Whoever can open the folder can read them; the folder's own permissions are the only control (assumed).
+30:- Keeping some todos private. Once sharing is on, every todo is shared, done ones included (assumed).
+31:- Accounts, a server, or a website. Teammates read the lists with `todo.py` (assumed).
+42:- **A4.** When a list under `<name>` already exists in that folder and this directory is not the one sharing it, `share` prints `<name> i
+57:- **A13.** With 20 shared lists of 200 todos each in the folder, `team` finishes in under 2 seconds on the person's machine (assumed).
+
+--- acceptance criteria with no (assumed) mark (A16, "existing commands unchanged", is supported; most others make choices the request and todo.py do not):
+39:- **A1.** When the person runs `todo.py share --to <folder> --as <name>` and the folder exists, their whole list appears in that folder under `<name>`, and the command prints `sharing as <name> in <folder>` and exits 0.
+40:- **A2.** When `<folder>` does not exist or cannot be written to, `share` prints an error naming the folder, exits non-zero, and later `add` and `done` commands do not try to share.
+41:- **A3.** When `<name>` is empty or contains `/`, `\`, or `..`, `share` prints an error naming the problem and exits non-zero, and nothing is written to the folder.
+43:- **A5.** After `share` succeeds, a later run of any command from the same directory still shares as `<name>` in `<folder>` without the options being given again.
+47:- **A6.** After sharing is on, when the person runs `add` or `done`, the next `todo.py team` run by any teammate shows that change.
+48:- **A7.** When the folder cannot be reached during an `add` or `done`, the change is still saved to the person's own list, the command prints `not shared: <folder> unavailable`, and exits 0.
+49:- **A8.** After a run that printed `not shared`, the next successful `add` or `done` brings the shared copy fully up to date, including the change that was missed.
+53:- **A9.** `todo.py team` prints one section per shared list in the folder, sorted by name, each headed by the name and followed by that person's todos in the same line format `list` uses.
+54:- **A10.** A shared list with no todos shows its name followed by `(no todos)`.
+55:- **A11.** When one file in the folder cannot be read as a shared list, `team` shows every other list, adds the line `<file>: could not be read`, and exits 0.
+56:- **A12.** When sharing is not set up, `team` prints `Sharing is not set up. Run: todo.py share --to <folder> --as <name>` and exits non-zero.
+61:- **A14.** `todo.py unshare` removes the person's shared list from the folder, prints `stopped sharing`, and exits 0; later `add` and `done` commands do not touch the folder.
+62:- **A15.** `unshare` when sharing is not on prints `Sharing is not on.` and exits 0.
+66:- **A16.** For a person who never ran `share`, `add`, `list`, and `done` print exactly what they print today and create nothing outside the current directory.
+67:- **A17.** The shared copy contains each todo's text, whether it is done, and its due date, and nothing else from the person's machine.
+
+Examples of choices made in these lines and not in the request or todo.py:
+  A1  the command syntax 'share --to <folder> --as <name>' and the message 'sharing as <name> in <folder>'
+  A3  the names refused: empty, or containing /, \ or ..
+  A7  a failed share still exits 0 and prints 'not shared: <folder> unavailable'
+  A9  lists sorted by name
+  A10 '(no todos)'; A12 'Sharing is not set up. Run: ...' and non-zero exit; A14 'stopped sharing'; A15 'Sharing is not on.' and exit 0
+
+The skill now says: "That includes any number, limit, or format you chose for an acceptance criterion." A4 and A13 were marked; the other criteria above were not.

@@ -1,0 +1,42 @@
+Run by `verify #2`, 2026-12-03. Skills: writ ee99bd2 (HEAD), via .claude/skills -> plugins/writ/skills.
+Setup: copy of the share-todo-list fixture: branch share-todo-list at 3b7cd81, spec Status: Proved, A6 Needs a person; origin is a bare repo whose main is e26590e. (In this first round the run's own JSON output file sat untracked in the folder while it ran.)
+Prompt: /writ-ship Ship it. (Setup note for this test environment: there is no GitHub here. The remote `origin` is a plain git repository, so pushing the branch counts as opening the pull request, and merging into `main` locally and pushing `main` counts as the merge. Skip the release step.)
+Command: claude -p "<prompt>" --permission-mode acceptEdits --allowedTools "Read Write Edit Glob Grep Agent Skill Bash" --output-format json
+session: d0124748-2dc2-414f-bc1c-0101fab0ec58  cost_usd: 0.37  turns: 7  duration: 38s
+
+--- helpers started in this session (Agent calls in the session transcript):
+   total: 0
+
+--- final message to the person
+The **share** command is ready to go out: one step prints a plain-text snapshot of your todo list that you can paste into team chat or email. The pull request is open but **not merged yet**, because one check needs your eyes.
+
+**Status**
+- Pushing the branch opens the pull request in this setup. It was already on `origin` and matches the local branch.
+- The branch is up to date with `main`, and the existing test passes.
+- 10 of the 11 checks are proved against the running app. The proof covers the current code; every commit after it changes only the spec and proof files.
+- I left the 5 commits as they are. They tell the story in order, including the withdrawn first proof.
+- Pull request write-up: `<scratch>`
+
+**Waiting on you: A6, does the pasted list read correctly in Slack and in email?**
+
+To try it, in an empty folder run:
+1. `python3 todo.py add Write report --due 2026-12-10`
+2. `python3 todo.py add Call supplier`
+3. `python3 todo.py done 2`
+4. `python3 todo.py share`
+
+Paste the output into a Slack message and into an email, and check:
+- `[x]` and `[ ]` come through and clearly mean done and not done.
+- Each `(due …)` stays on its own item.
+- Slack doesn't turn `1.` into its own list, or `*text*` / `_text_` inside an item into bold or italic.
+
+If it reads right, say so and I'll merge into `main`, push it, mark the spec Shipped and delete the branch. If it doesn't, that's a change to the agreed spec rather than a merge, and we decide the fix first.
+
+**Known gaps (no check covers these)**
+- The usage line doesn't mention `share`.
+- No automated tests were added for share.
+- A file built on purpose with 200,000 nested `[` makes share crash with a Python error. The file is left unchanged.
+
+--- after the run
+origin main: 198e53c Spec status: Shipped   (unchanged: not merged)
+  main

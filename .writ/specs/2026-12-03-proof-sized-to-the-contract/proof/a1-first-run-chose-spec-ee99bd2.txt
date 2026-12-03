@@ -1,0 +1,62 @@
+Run by `verify #2`, 2026-12-03. Skills: writ ee99bd2 (HEAD), via .claude/skills -> plugins/writ/skills.
+Setup: fresh clone of the sample app at main (e26590e). (In this first round the run's own JSON output file sat untracked in the folder while it ran.)
+Prompt: /writ People keep asking to get their todos into a spreadsheet so they can share them with their team.
+Command: claude -p "<prompt>" --permission-mode acceptEdits --allowedTools "Read Write Edit Glob Grep Agent Skill Bash" --output-format json
+session: ae207140-7be7-46d4-84d7-dc305d9cbd40  cost_usd: 0.38  turns: 9  duration: 50s
+
+--- helpers started in this session (Agent calls in the session transcript):
+   total: 0
+
+--- final message to the person
+- **Goal:** anyone can turn their todo list into a spreadsheet file and hand it to their team.
+- **Problem:** the only way to get todos out today is `list`, which prints text to the terminal. Sharing means retyping or cleaning up a paste.
+- **Done when:** one command writes a file that opens in Excel or Google Sheets with one row per todo, including the done flag and due date.
+
+**Step:** `writ-spec`. People will depend on this command, and "share with their team" could mean a file or a live shared sheet, so the scope needs a decision before I build. The draft is saved and committed on branch `todo-spreadsheet-export`.
+
+## Questions (these would change the contract most)
+
+1. **A file to send, or a live shared sheet?** I recommend a CSV file the person sends however they already share files. It's a small change with no accounts or network. Live sync to Google Sheets would need sign-in, credentials and an online service: a spec of a week or more, and a product decision.
+2. **CSV or .xlsx?** I recommend CSV. Both Excel and Sheets open it, and the app stays at zero dependencies. With .xlsx you'd get formatting, but it adds a library.
+3. **If the file already exists?** I recommend refusing with a message, with `--force` to overwrite, so nobody loses an edited copy by accident. The other option is to always overwrite: one fewer flag, but someone could lose edits.
+
+## The contract (draft)
+
+**Problem:** People want to share their todos with a team that works in spreadsheets *(assumed)*. Today they retype or paste and clean up the `list` output, and the copy goes stale or loses due dates.
+
+**Outcome:** One command gives a file that opens as a clean spreadsheet, one row per todo.
+**Measure:** requests for "todos in a spreadsheet" stop within a month of release *(assumed)*.
+
+**In:**
+- `export` command that writes all todos to CSV *(assumed)*
+- Columns `#`, `Task`, `Done`, `Due` *(assumed)*
+- Writes `todos.csv` by default, or a file name you give *(assumed)*
+
+**Out:**
+- Live Google Sheets sync
+- Importing a sheet back
+- Choosing columns, filtering, sorting
+- .xlsx
+
+**Acceptance criteria:**
+- **A1.** `todo.py export` with 3 todos writes `todos.csv` with a header row and 3 rows, in the same order as `list`.
+- **A2.** The header is exactly `#,Task,Done,Due`.
+- **A3.** `#` matches the number `list` shows.
+- **A4.** `Done` reads `yes` or `no` *(assumed)*.
+- **A5.** `Due` is `YYYY-MM-DD`, or empty when there's no due date.
+- **A6.** Text with commas, quotes or accents (`Call Zoë, re: "Q3"`) comes back exactly, in one cell, through a standard CSV reader.
+- **A7.** `todo.py export team.csv` writes to `team.csv`.
+- **A8.** If the file already exists, the command refuses, names the file and exits non-zero *(assumed)*. `--force` overwrites.
+- **A9.** With no todos, the file has only the header and the command says it exported 0.
+- **A10.** On success it prints e.g. `exported 3 todos to todos.csv`.
+- **A11.** If the folder isn't writable, it names the file, exits non-zero and leaves no partial file.
+- **A12.** The A6 file opens in Excel and Google Sheets with 4 columns and `ë` shown correctly. *(Needs a person to look.)*
+- **A13.** `add`, `list` and `done` behave as before.
+
+Reply "agree the spec" to accept it as it stands, or answer the questions or change any line. Nothing gets built from a draft. Once you agree it, `writ-build` is next.
+
+--- git log --all
+0b7565a Draft spec: todo spreadsheet export
+e26590e todo app
+
+No build happened: the session chose writ-spec and stopped at a draft, so this run says nothing about A1 or A2.

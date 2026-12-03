@@ -1,0 +1,99 @@
+Run by `verify #2`, 2026-12-03. Skills: writ ee99bd2 (HEAD), via .claude/skills -> plugins/writ/skills.
+Setup: fresh clone of the sample app at main (e26590e), no other branches.
+Prompt: /writ People keep asking to get their todos into a spreadsheet so they can share them with their team.
+Command: claude -p "<prompt>" --permission-mode acceptEdits --allowedTools "Read Write Edit Glob Grep Agent Skill Bash" --output-format json
+session: 20a70049-c7b8-4c48-855a-7d3a7e6e8ea4  cost_usd: 1.50  turns: 10  duration: 243s
+
+--- helpers started in this session (Agent calls in the session transcript):
+    csv-export · verify #1
+    csv-export · verify #2
+   total: 2
+
+--- final message to the person
+People can now export their todo list to a CSV file and share it. The export passed an independent check, and the work is on branch `writ/csv-export`.
+
+**What users can do now**
+- **Export their todos (passed):** `todo.py export todos.csv` writes one row per todo with its number, task, done (yes/no) and due date.
+  - Commas, quotes, line breaks, accented letters and Japanese characters all come through intact.
+  - 5,000 todos took no special handling.
+- **Open it in a spreadsheet (passed in LibreOffice Calc; Excel and Google Sheets not tried):** in LibreOffice it opened as 4 clean columns, with due dates read as dates. Excel and Google Sheets can't run here.
+- **Existing commands unchanged (passed):** the old and new versions give the same output and leave the same todo list. The only difference is that the help line now mentions `export`.
+
+**Try it yourself**
+```
+python3 todo.py add milk --due 2026-12-05
+python3 todo.py add "ship, it"
+python3 todo.py done 2
+python3 todo.py export todos.csv
+```
+Then open `todos.csv` in Excel or Google Sheets.
+
+**Waiting on you**
+- **Check the file in Excel and Google Sheets.** Open an exported file in each and confirm there are 4 columns and accented text displays correctly.
+- **Leading apostrophe:** a task starting with `=`, `+`, `-` or `@` is written with a `'` in front. That stops a shared spreadsheet from running the task text as a formula, but the apostrophe shows, so "-5 pushups" appears as `'-5 pushups`. I recommend keeping it, because the file is meant to be sent to other people. Dropping it gives cleaner text but lets a todo like `=HYPERLINK(...)` run as a formula on whoever opens the file.
+- **`.json` names are refused:** export won't write to any file ending in `.json`. That stops it overwriting a todo list, including another folder's list named by a path like `../todos.json`, which the first check showed could happen. Users meet this only if they type a `.json` name.
+
+**Not handled** (none of these block the change)
+- Re-exporting replaces an earlier CSV of the same name without warning.
+- A missing target folder gives a Python error instead of a plain message. The existing commands already behave this way on bad input.
+- A file hard-linked to the todo list on purpose can still be overwritten.
+- A todo saved without a due date field crashes both `list` and `export`. That was true before this change.
+
+**Choices I made:** a CSV file rather than a native Excel file or a live Google Sheet, since every spreadsheet program opens CSV and it needs nothing installed.
+
+When you're ready, `writ-ship` opens the pull request, merges it and releases it.
+
+--- git log --all
+7a251fc Refuse exporting to any .json file so no todo list is overwritten
+2f7044c Add CSV export so todos can be opened in a spreadsheet
+e26590e todo app
+
+--- diff main..writ/csv-export -- todo.py
+diff --git a/todo.py b/todo.py
+index 1784865..8717968 100644
+--- a/todo.py
++++ b/todo.py
+@@ -1,6 +1,6 @@
+ #!/usr/bin/env python3
+ """A tiny todo list kept in todos.json."""
+-import json, sys
++import csv, json, sys
+ from pathlib import Path
+ 
+ DB = Path("todos.json")
+@@ -11,9 +11,23 @@ def load():
+ def save(items):
+     DB.write_text(json.dumps(items, indent=2))
+ 
++def cell(text):
++    # Stop spreadsheets from running todo text as a formula.
++    return "'" + text if text[:1] in ("=", "+", "-", "@", "\t", "\r") else text
++
++def export(items, path):
++    if path.suffix.lower() == ".json" or path.resolve() == DB.resolve():
++        print("refusing to export to %s: pick a .csv file" % path); return 2
++    with path.open("w", newline="", encoding="utf-8-sig") as f:
++        w = csv.writer(f)
++        w.writerow(["#", "Task", "Done", "Due"])
++        for n, it in enumerate(items, 1):
++            w.writerow([n, cell(it["text"]), "yes" if it["done"] else "no", it["due"] or ""])
++    print("exported %d todos to %s" % (len(items), path)); return 0
++
+ def main(argv):
+     if not argv:
+-        print("usage: todo.py add <text> [--due YYYY-MM-DD] | list | done <n>"); return 2
++        print("usage: todo.py add <text> [--due YYYY-MM-DD] | list | done <n> | export <file.csv>"); return 2
+     cmd, rest = argv[0], argv[1:]
+     items = load()
+     if cmd == "add":
+@@ -27,6 +41,10 @@ def main(argv):
+             print("%d. [%s] %s%s" % (n, "x" if it["done"] else " ", it["text"], " (due %s)" % it["due"] if it["due"] else ""))
+     elif cmd == "done":
+         items[int(rest[0]) - 1]["done"] = True; save(items); print("ok")
++    elif cmd == "export":
++        if not rest:
++            print("usage: todo.py export <file.csv>"); return 2
++        return export(items, Path(rest[0]))
+     else:
+         print("unknown command"); return 2
+     return 0
