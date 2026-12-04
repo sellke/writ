@@ -26,7 +26,10 @@ for raw in open(sys.argv[1], errors="ignore"):
                     cc = b.get("content"); cc = " ".join(x.get("text", "") for x in cc if isinstance(x, dict)) if isinstance(cc, list) else cc
                     lines.append("TOOL_RESULT%s: %s" % (" (error)" if b.get("is_error") else "", short(cc)))
     elif t == "result":
-        lines.append("[result] %s turns=%s cost=%s" % (e.get("subtype"), e.get("num_turns"), e.get("total_cost_usd")))
+        u = e.get("usage") or {}
+        lines.append("[result] %s turns=%s cost=%s input=%s cache_write=%s cache_read=%s output=%s" % (
+            e.get("subtype"), e.get("num_turns"), e.get("total_cost_usd"), u.get("input_tokens"),
+            u.get("cache_creation_input_tokens"), u.get("cache_read_input_tokens"), u.get("output_tokens")))
     # Codex exec --json
     elif t in ("item.completed", "item.started") and t == "item.completed":
         it = e.get("item", {}); k = it.get("type")
