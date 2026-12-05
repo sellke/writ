@@ -24,7 +24,7 @@ Each bet says what it is, why it should move a measure, how we will know, and it
 - **What:** List the plugin in Cursor's marketplace and the plugin directory that ChatGPT and Codex share.
 - **Why:** A product manager should not run a shell script to begin.
 - **How we will know:** Install is a single action in each tool, and `install.sh` drops that target.
-- **State:** not started. The Claude Code marketplace file already works from this repository.
+- **State:** in progress. The Claude Code marketplace file already works from this repository, and Codex CLI installs from it with one command (now in the README). Listing fields and a logo are in the plugin folder; submission to both directories waits on the maintainer's accounts ([research](../research/2026-12-05-marketplace-listings.md), 2026-12-05). Cursor was renamed Grok Build on 2026-11-30.
 
 ### 4. Refit Jev on real documents
 

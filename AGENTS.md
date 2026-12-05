@@ -10,7 +10,7 @@ Writ is a way for a product manager and an AI coding agent to work together: agr
 
 | Path | What it is |
 |---|---|
-| `plugins/writ/` | **The product.** `skills/` plus three plugin manifests. This folder is both the source and what installs. Nothing is generated from it and nothing is copied into it. |
+| `plugins/writ/` | **The product.** `skills/`, three plugin manifests, and the listing logo in `assets/`. This folder is both the source and what installs. Nothing is generated from it and nothing is copied into it. |
 | `plugins/writ/skills/writ/rules.md` | The rules every skill reads first: who decides, honest assessment, proof, how to write for the person, where records live. |
 | `plugins/writ/skills/writ-jev/jev.py` | The only code that ships. Optional, standard-library Python 3.9+. |
 | `scripts/` | Development only: `check.py`, `install.sh`, and `tests/`. |
