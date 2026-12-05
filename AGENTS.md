@@ -14,6 +14,7 @@ Writ is a way for a product manager and an AI coding agent to work together: agr
 | `plugins/writ/skills/writ/rules.md` | The rules every skill reads first: who decides, honest assessment, proof, how to write for the person, where records live. |
 | `plugins/writ/skills/writ-jev/jev.py` | The only code that ships. Optional, standard-library Python 3.9+. |
 | `scripts/` | Development only: `check.py`, `install.sh`, and `tests/`. |
+| `.writ/handoff.md` | Current state, open work, and recent decisions. Read it first when picking up work. |
 | `.writ/` | This project's own plan, specs, decisions, and research, kept with Writ. `specs/archive/` and most decision records predate 1.0 and are history. |
 | `.claude/skills`, `.agents/skills` | **Symlinks** to `plugins/writ/skills`, so this repository runs the skills it is editing. Do not replace them with copies, and do not run `install.sh` here. |
 
