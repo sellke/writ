@@ -41,6 +41,9 @@ uv run --isolated --python 3.14 --with pytest pytest
 # Bash tests
 for t in scripts/tests/test_*.sh; do bash "$t" || echo "FAIL $t"; done
 
+# The ZIP for OpenAI's plugin portal (ChatGPT and Codex directory). Built from the last commit.
+git archive --format=zip --prefix=writ/ -o /tmp/writ-openai.zip HEAD:plugins/writ
+
 # Preview an install into another project (run it from that project's root)
 WRIT_SRC=/path/to/this/repo bash /path/to/this/repo/scripts/install.sh --dry-run
 ```
