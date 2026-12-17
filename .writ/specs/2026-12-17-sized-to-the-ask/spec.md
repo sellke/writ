@@ -1,6 +1,6 @@
 # Size the process to the ask
 
-> **Status:** Agreed
+> **Status:** Shipped
 > **Agreed:** 2026-12-17 by Adam Sellke (asked for the four fixes proposed after the 2026-12-16 ablation; criteria written by Claude)
 > **Roadmap:** 2. The first outside product manager
 
@@ -46,6 +46,8 @@ Writ keeps its edge on vague and stateful asks and stops charging for it on clea
 
 - 2026-12-17: A change beyond the ask that the person does not explicitly keep comes out before merging, so "ship it" alone drops it. Chosen by Claude because a default of keep would let the ablation's six unagreed changes through on a one-word reply.
 - 2026-12-17: The clear-bug and small-change exceptions to "a new commit needs a new verdict" are stated once in `rules.md`, so `writ-ship` does not call a second verifier for them.
+- 2026-12-17: Shipped as 1.0.9 with A1 to A6 not proved, by Adam Sellke ("Ship 1.0.9 now, keep extras"). The next ablation rerun on his Mac tests the released version.
+- 2026-12-17: The four guardrails the verifier listed beyond the ask stay, by Adam Sellke: the clear-bug path asks for steps when it cannot reproduce; a clear-bug fix that touches stored data moves to a spec; a small change stops when the fix after verify would be large; the builder lists related improvements instead of building them.
 
 ## Proof
 

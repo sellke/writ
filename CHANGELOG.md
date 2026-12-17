@@ -5,6 +5,18 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/),
 and this project adheres to [Semantic Versioning](https://semver.org/).
 
+## [1.0.9] - 2026-12-17
+
+**Writ now costs less on clear bugs and small changes, holds anything you did not ask for until you say keep, and asks its questions in one place.** ([PR #100](https://github.com/sellke/writ/pull/100))
+
+A five-task test against bare Opus 5.5 found Writ cost about 4 times as much, needed 18 replies against 2, and on one task shipped six changes nobody asked for. It got more right on vague and stateful tasks. These changes keep that and cut the rest. They have not yet been tested in a trial run.
+
+### Changed
+- **Clear bugs take a light path.** `/writ` reproduces the bug, fixes it, and shows the check failing before and passing after. No separate verifier. If it cannot reproduce the bug, it asks you for the steps. A fix that would touch stored data moves to a spec.
+- **Small changes get one verifier.** A fix after its verdict is checked by rerunning the verifier's reproduction, and the report says so. If that fix would be large, Writ stops and says the change needed a spec.
+- **Nothing beyond the ask merges without your yes.** Anything you would meet that you did not ask for, such as a refusal, a limit, or a changed value, is left out when the contract works without it, and otherwise listed to keep or drop. The verifier lists these too. Anything you do not say keep to comes out before merge.
+- **One sign-off at each end.** Questions found mid-build wait for one numbered list in the final report, which one reply can answer. A reply to a draft spec that answers its questions counts as agreement. `writ-ship` asks only about what is still open.
+
 ## [1.0.8] - 2026-12-03
 
 **Writ now writes "agree to the plan", "agree on the scope", and "the agreed-on spec". This reverses 1.0.6, which went the wrong way.** ([PR #96](https://github.com/sellke/writ/pull/96))
