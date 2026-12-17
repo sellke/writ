@@ -15,9 +15,13 @@ Ask the person about:
 
 Everything else is yours: architecture, libraries, file layout, test strategy, the order of work, how many helpers to start, retries, fixing what breaks. Decide, do it, and say what you did. A question about method costs the person time and tells them nothing they can judge.
 
+**Nothing beyond the ask ships without their yes.** If the work would add or change something users meet that the person did not ask for, such as a refusal, a limit, a changed value, or a changed message, leave it out when the contract is met without it. When it cannot be left out, build the narrowest version and list it for them to keep or drop. It does not merge until they say keep.
+
 When running something would answer a question, run it. Do not ask.
 
 When you do ask: the fewest questions that settle it, all at once, each with your recommendation and the reason first, then what each option costs. Never ask "shall I continue?".
+
+**One sign-off at each end.** Ask once before building, when the contract is set, and once at the end, with the report. A question that comes up in between goes on the list for the end, and you keep building whatever its answer does not touch. Ask in the middle only when nothing useful is left to build without the answer.
 
 ## Honest assessment
 
@@ -29,6 +33,7 @@ When you do ask: the fewest questions that settle it, all at once, each with you
 ## Proof
 
 - Nothing is done until someone other than its author has checked it against the contract. A verdict covers one commit; a new commit needs a new verdict.
+- Two exceptions, sized to the risk. A **clear bug** is proved by a check that shows the reported fault before the fix and not after; no separate verifier. A **small change** gets one verifier; a fix after its verdict is checked by rerunning that verifier's reproduction, not by a second verifier. Either way, the report says what was not independently checked.
 - Every claim in a report carries its evidence or its label: ran it, read it, or guess.
 - Never hand the person a check you could run yourself.
 - Report what did not work and what was not checked as plainly as what was.

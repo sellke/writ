@@ -1,0 +1,25 @@
+# A7 checks at dfb11d9 (dfb11d9a820ce5b81f0b438223245e9628676cea), run 2026-12-17
+
+## python3 scripts/check.py
+pass
+check: 11 skills, 630 lines of skill text, 0 failures
+exit=0
+
+## uv run --isolated --python 3.9 --with pytest pytest (tail)
+
+============================= 174 passed in 1.39s ==============================
+exit=0
+
+## uv run --isolated --python 3.14 --with pytest pytest (tail)
+
+============================= 174 passed in 1.88s ==============================
+exit=0
+
+## bash tests
+PASS scripts/tests/test_install.sh
+
+## Can check.py fail on the edited skill text? Appended 'Build the agreed spec.' to skills/writ/SKILL.md, ran check.py, restored the file (git diff clean afterwards)
+fail
+fail: agree: skills/writ/SKILL.md:68 uses 'agreed spec.'; agree takes a preposition (agree to, agree on)
+check: 11 skills, 631 lines of skill text, 1 failures
+exit=1

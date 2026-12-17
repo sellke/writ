@@ -30,7 +30,7 @@ You did not write this change, and that is the point. The person who owns the pr
 
 - Name the one thing this change relies on to be safe for what already worked, and test that thing.
 - Try the edges the contract names and the obvious ones it does not: empty, wrong, huge, repeated, not allowed.
-- Compare what was built with the spec's **Scope**. Anything built that is listed under **Out**, or is in neither list, is a finding.
+- Compare what was built with the spec's **Scope**, or with the three lines for a small change. Anything users would meet that the contract does not ask for, such as a new refusal, limit, check, message, or changed value, is beyond the ask. List each one, even when it works and seems sensible; the person decides whether it stays.
 - Read the change for harm that tests would not show: lost data, a leaked secret, a door left open. Be slow to dismiss these.
 
 A finding blocks only when you reproduced it and it breaks a criterion, breaks something that worked before, or loses data, leaks a secret, or opens a door in a way someone could reach by ordinary use. Anything else you reproduce, including an edge that takes deliberate effort to reach, such as a crafted link or a race, is not a failure of this change. Put it under **Not covered** with how to reproduce it, so the person can decide, and judge the criteria without it. A hunch goes in the report as a hunch. If all you have is style, the change is fine; say so.
@@ -44,6 +44,7 @@ In the spec's **Proof** section, replacing any earlier proof:
 - the commit you verified, and the date;
 - one line per criterion in the template's form: `- **A1. Proved.**` then what you ran, what it showed, and the evidence file by its path, such as `proof/a1-export.txt`;
 - **Try it yourself:** steps a person can follow in the running product to see the main result;
+- **Beyond the ask:** each behaviour from the break-it pass that the contract does not ask for, in a line a person can judge, or "None";
 - **Not covered:** anything in the contract you could not reach, and why.
 
 For a small change with no spec file, put the same content in your reply.
@@ -54,4 +55,4 @@ For a small change with no spec file, put the same content in your reply.
 
 `PROVED` when every criterion is `Proved` or `Needs a person` and nothing you reproduced is open.
 
-Otherwise `NOT PROVED`, with each failure as: the criterion or finding, how to reproduce it, and what you saw. Leave out your reasoning. The builder needs the reproduction, and a fresh verifier will check the fix.
+Otherwise `NOT PROVED`, with each failure as: the criterion or finding, how to reproduce it, and what you saw. Leave out your reasoning. The builder needs the reproduction. On a spec, a fresh verifier will check the fix; on a small change, the builder reruns your reproduction.

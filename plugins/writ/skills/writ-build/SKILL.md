@@ -33,11 +33,11 @@ It will. Sort each surprise:
 
 - **The contract does not speak to it.** A technical choice, or an edge the criteria do not mention but that has an obvious answer: decide. If the person would want to know, add a line to the spec's **Decisions**.
 - **Running something would settle it.** Run it.
-- **It changes the contract.** A criterion cannot be met as written, something in **Out** turns out to be needed, the outcome would not be reached, or the work is far larger than the contract implies: stop that part and ask the person one question. Say what you found, what you recommend, and what each choice costs. Keep building whatever the answer does not touch. Record the answer in **Decisions** and update the contract lines it changes.
+- **It changes the contract.** A criterion cannot be met as written, something in **Out** turns out to be needed, the outcome would not be reached, or the work is far larger than the contract implies: stop that part and put it on the sign-off list with what you found, what you recommend, and what each choice costs. Keep building whatever the answer does not touch. Ask at once only when nothing useful is left to build without the answer. Record the answer in **Decisions** and update the contract lines it changes.
 
-- **A fix that users would meet.** When fixing a finding would add or change something users run into, such as a refusal, a changed value, or a new limit, look for a fix they would not notice first. If there is none, that is a contract change. On a small change with no spec file, make the narrowest fix and list the new behaviour under **Waiting on you** instead of stopping.
+- **A fix that users would meet.** When fixing a finding would add or change something users run into, such as a refusal, a changed value, or a new limit, look for a fix they would not notice first. If there is none, it is beyond the ask. If the contract is met without it, do not build it: list the finding and the fix you would make. If the contract cannot be met without it, build the narrowest version and list it. Either way it goes on the sign-off list, and nothing on that list merges until the person says keep.
 
-Do not quietly build something different from the contract, and do not quietly build more than it asks.
+Do not quietly build something different from the contract, and do not quietly build more than it asks. A related improvement you noticed, a check you thought was missing, a message you would word better: list it, do not build it.
 
 ## Prove it
 
@@ -54,9 +54,10 @@ Write for the person who owns the product:
 
 - **What works now,** as what their users can do. One line per acceptance criterion with its verdict.
 - **Try it yourself:** the steps from the proof.
-- **Waiting on you:** each `Needs a person` criterion with what to look at, any open contract question, and anything users will now meet that nobody asked for, such as a refusal, a limit, or a changed value, so the person can keep it or drop it. Report these here even when they work as intended.
 - **What changed from the contract,** and why.
 - **What is not done or not checked.**
-- The branch name, and that calling `writ-ship` when they are ready opens the pull request, merges it, and releases it. "Open the PR" stops at the pull request.
+- **One sign-off.** Everything the person must settle, numbered, in one list, so one reply answers it all: each `Needs a person` criterion with what to look at; each open contract question; and each change beyond the ask, from your own list and the verifier's, to keep or drop. List these even when they work as intended. Give your recommendation on each. End with the branch name and the kind of reply that settles it all, such as "looked at 1, keep 2, drop 3, ship it". A change beyond the ask that the person does not say keep to comes out before merging. "Ship it" opens the pull request, merges it, and releases it; "open the PR" stops at the pull request.
+
+If nothing needs the person, say so, and the sign-off is only whether to ship.
 
 Do not merge, release, or start the next spec on your own.
