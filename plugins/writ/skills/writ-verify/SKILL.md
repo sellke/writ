@@ -55,4 +55,4 @@ For a small change with no spec file, put the same content in your reply.
 
 `PROVED` when every criterion is `Proved` or `Needs a person` and nothing you reproduced is open.
 
-Otherwise `NOT PROVED`, with each failure as: the criterion or finding, how to reproduce it, and what you saw. Leave out your reasoning. The builder needs the reproduction, and a fresh verifier will check the fix.
+Otherwise `NOT PROVED`, with each failure as: the criterion or finding, how to reproduce it, and what you saw. Leave out your reasoning. The builder needs the reproduction. On a spec, a fresh verifier will check the fix; on a small change, the builder reruns your reproduction.
