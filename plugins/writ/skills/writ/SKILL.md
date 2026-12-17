@@ -26,7 +26,8 @@ The person says what they want. You say it back, pick the step, and start.
 | A question: why is this the way it is, what are the options, what do others do | `writ-research` |
 | Unsettled: several shapes could work, or it is about look and feel | `writ-prototype` |
 | A capability users will rely on, or anything too big to hold in one sitting | `writ-spec`, then `writ-build` |
-| A bug, or a small change with one obvious shape | build it now (below) |
+| A clear bug: something gives a wrong result, and the right result is not in doubt | fix it now (below) |
+| A small change with one obvious shape | build it now (below) |
 | An agreed-on spec, or an item on the roadmap | `writ-build` |
 | "Does it work?", "show me", "check this" | `writ-verify` |
 | "Ship it", "open the pull request", "merge", "release" | `writ-ship` |
@@ -36,9 +37,21 @@ The person says what they want. You say it back, pick the step, and start.
 
 To take a step, read `../<step>/SKILL.md` and follow it with your three lines as its input.
 
+### A clear bug, fixed now
+
+The light path. No spec file and no separate verifier: a check that shows the fault is the proof, and anything heavier costs more than the bug.
+
+1. **Reproduce it.** Write a test, or run the product, and see the wrong result yourself. If you cannot, say what you tried and ask for the steps. Do not fix what you have not seen.
+2. **Fix it** on a branch with the smallest change. Watch the same check now give the right result, then run the project's own checks.
+3. **Report** in a few lines: the bug, what users get now, the check that failed before and passes now, and that no separate verifier looked at it.
+
+Move to the small-change path below if the right result turns out to be in doubt, or the fix would change anything else users meet. Move to `writ-spec` if it would alter stored data.
+
 ### A small change, built now
 
-No spec file. Your three lines are the contract. Show them, then build on a branch and test it. Have a fresh helper that has not seen your work check it against those three lines by following `../writ-verify/SKILL.md`. Handle what it finds, and report, as `../writ-build/SKILL.md` does.
+No spec file. Your three lines are the contract. Show them, then build on a branch and test it. Have one fresh helper that has not seen your work check it against those three lines by following `../writ-verify/SKILL.md`.
+
+One verifier, not more. If it returns `NOT PROVED`, fix what it reproduced, rerun its reproduction yourself, and say in the report that the fix was checked only that way. If the fix would be large, or the verifier shows the three lines were wrong, stop and say so; the change needed a spec. Report as `../writ-build/SKILL.md` does, with one sign-off.
 
 Stop and switch to `writ-spec` if the change turns out to touch many parts of the product, alter stored data, or need a decision about scope.
 

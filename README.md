@@ -50,7 +50,7 @@ Writ says it back as a goal, a problem, and a done-when, picks the step that fit
 | `/writ-issue` | A bug or idea captured in two minutes | Nothing |
 | `/writ-retro` | Did it move the measure, and what changes next | Which changes to make |
 
-You can start at any step. A small fix goes straight from `/writ` to built and verified with no spec file.
+You can start at any step. A clear bug goes straight from `/writ` to fixed, with a check that shows the fault before and not after. A small change gets built and checked by one verifier. Neither needs a spec file.
 
 In Codex, type `$writ` in place of `/writ`. Under the Claude Code plugin the names read `/writ:writ`, `/writ:writ-build`, and so on; typing `writ-build` finds them.
 
