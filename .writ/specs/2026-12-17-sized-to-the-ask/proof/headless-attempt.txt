@@ -1,0 +1,6 @@
+# Attempt to run a skill headless, 2026-12-17
+$ claude -p "say ok"
+Authentication error · Claude Code isn't signed in inside this container
+exit=1
+
+This verifier also has no way to start a separate agent session, so A1-A6 could not be run as trials here.
