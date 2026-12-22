@@ -33,13 +33,13 @@ The spec is a contract between the person and whoever builds. It says what and w
 
 3. **Second reader, if set up.** If `../writ-jev/jev.py` exists, run `python3 <its path> contract <spec path>`. Each `flag` line names something a careful reader would stumble on. Fix the wording where the fix is obvious and keep the rest as questions for the person. `off` means it is not set up. Carry on, and do not mention it to the person.
 
-4. **Show the person the whole contract** in the conversation. Put at most three questions on top: the assumptions that would change the contract most if they are wrong, and anything the second reader raised. Give your recommendation for each. Ask them, in one reply, to agree to the contract as it stands, answer the questions, or change it. They react to a draft; they do not have to write one. Nothing gets built from a Draft.
+4. **Show the person the whole contract** in the conversation. Put at most three questions on top: the assumptions that would change the contract most if they are wrong, and anything the second reader raised. Give your recommendation for each. Ask them, in one reply, to agree to the contract as it stands, answer the questions, or change it, and tell them that their agreement starts the build. They react to a draft; they do not have to write one. Nothing gets built from a Draft.
 
    If the person asks to talk it through instead, do that: one question at a time, your recommendation first.
 
 5. **On their answers,** update the draft. A reply that answers the questions and asks for nothing else is their agreement: apply the answers, go on to step 6, and show what changed in a short list. Show the draft again and wait only when their reply changes the scope or a criterion in a way they have not yet seen, and then show only what changed.
 
-6. **On agreement,** set `Status: Agreed` with the date and their name, remove any `(assumed)` marks left (agreeing to the contract confirms them), and commit the file. Say that `writ-build` is next, and stop. Start building only if they asked for that in the same request.
+6. **On agreement,** set `Status: Agreed` with the date and their name, remove any `(assumed)` marks left (agreeing to the contract confirms them), and commit the file. Then go straight on to `../writ-build/SKILL.md` in the same turn, without waiting for another reply: their agreement is the sign-off before building, and stopping here leaves them with a contract and nothing built. Stop after the spec only if they said so, such as "just the spec" or "don't build yet".
 
 ## Change an agreed-on spec
 

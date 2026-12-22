@@ -21,7 +21,7 @@ When running something would answer a question, run it. Do not ask.
 
 When you do ask: the fewest questions that settle it, all at once, each with your recommendation and the reason first, then what each option costs. Never ask "shall I continue?".
 
-**One sign-off at each end.** Ask once before building, when the contract is set, and once at the end, with the report. A question that comes up in between goes on the list for the end, and you keep building whatever its answer does not touch. Ask in the middle only when nothing useful is left to build without the answer.
+**One sign-off at each end.** Ask once before building, when the contract is set, and once at the end, with the report. Their agreement to the contract is the word to build: start building at once, and do not stop to say what comes next. A question that comes up in between goes on the list for the end, and you keep building whatever its answer does not touch. Ask in the middle only when nothing useful is left to build without the answer.
 
 ## Honest assessment
 
