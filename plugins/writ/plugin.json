@@ -15,5 +15,30 @@
     "workflow",
     "verification",
     "planning"
-  ]
+  ],
+  "extensions": {
+    "com.openai": {
+      "interface": {
+        "displayName": "Writ",
+        "shortDescription": "Spec it, build it, prove it",
+        "longDescription": "Writ is a way for a product manager and an AI coding agent to work together. You decide what to build and why; the model decides how. Before anything is built, you and the model write one short contract: the problem, the outcome and how it is measured, what is in and out, and how anyone could tell it is done. The model builds it its own way, and a separate verifier that did not write the change checks every line of the contract against the running product and writes down what it ran and saw. Your plan, contracts, decisions, and proofs live as plain files in your repository. Ten skills: start with writ and say what you want in your own words.",
+        "developerName": "Adam Sellke",
+        "category": "Productivity",
+        "capabilities": [
+          "Read",
+          "Write"
+        ],
+        "websiteURL": "https://github.com/sellke/writ",
+        "supportURL": "https://github.com/sellke/writ/issues",
+        "defaultPrompt": [
+          "Use Writ to tell me where this project stands and what is waiting on me.",
+          "Use Writ to plan what this product should build next.",
+          "Use Writ to write a spec for a change I describe."
+        ],
+        "brandColor": "#FF9900",
+        "composerIcon": "./assets/logo.svg",
+        "logo": "./assets/logo.svg"
+      }
+    }
+  }
 }

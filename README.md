@@ -76,15 +76,23 @@ Type `writ` in the `/` menu to find the skills. Plugins added here also reach Cl
 
 Writ is a plugin, not a connector. Do not add it under **Customize → Connectors**: Claude will try to sign in to it and fail with "Couldn't register with writ's sign-in service". If that happened, remove the connector (on a Team or Enterprise plan, an Owner deletes it in **Organization settings → Connectors**), then follow the steps above. On those plans an Owner may also need to allow members to add marketplaces.
 
-### Cursor, Codex CLI, and the ChatGPT desktop app
+### Codex CLI
 
-From your project's root:
+```bash
+codex plugin marketplace add sellke/writ
+```
+
+Then open the plugin directory in Codex, choose the Writ marketplace, and install Writ. To update later, run `codex plugin marketplace upgrade`.
+
+### Cursor and the ChatGPT desktop app
+
+Writ is not listed in either tool's plugin directory yet. Until it is, from your project's root:
 
 ```bash
 bash <(curl -fsSL https://raw.githubusercontent.com/sellke/writ/main/scripts/install.sh)
 ```
 
-This copies the skills into `.agents/skills/`, which Cursor and Codex both read. It commits nothing. Restart or reload the tool afterwards.
+This copies the skills into `.agents/skills/`, which Cursor, Codex, and the ChatGPT desktop app read. It also works for Codex CLI if you prefer it to the plugin. It commits nothing. Restart or reload the tool afterwards.
 
 | Flag | Effect |
 |---|---|

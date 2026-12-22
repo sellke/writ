@@ -16,5 +16,6 @@
     "planning"
   ],
   "displayName": "Writ",
-  "skills": "./skills/"
+  "skills": "./skills/",
+  "logo": "assets/logo.svg"
 }
