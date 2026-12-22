@@ -1,11 +1,11 @@
 # Handoff: where Writ stands
 
-> Last updated: 2026-12-05
+> Last updated: 2026-12-22
 > Read this first if you are picking up Writ work in a new session or from another workspace. Then read `AGENTS.md`, `.writ/product/roadmap.md`, and `CHANGELOG.md`.
 
 ## Current state
 
-- **Released:** v1.0.8 (2026-12-03). `main` is at the 1.0.8 merge (PR #96).
+- **Released:** v1.0.10 (2026-12-22).
 - **Product:** ten plain-language skills plus `rules.md` under `plugins/writ/`. The only shipped code is `writ-jev/jev.py` (optional, standard-library Python 3.9+).
 - **Roadmap "Now":** bet 2, the first outside product manager. Not started; groundwork shipped in 1.0.7.
 - **Roadmap "Next":** bet 3 (one-step install on Cursor and the ChatGPT/Codex plugin directory), bet 4 (refit Jev thresholds after fifty real documents).
@@ -18,6 +18,8 @@
 | 1.0.6 | 2026-12-02 | "agree" with a direct object. **Wrong direction, reversed in 1.0.8** | #92, #93 |
 | 1.0.7 | 2026-12-03 | Proof sized to the contract; draft-first specs; taste before merge | #94, #95 |
 | 1.0.8 | 2026-12-03 | "agree to / agree on / agreed-on" everywhere; `check.py` enforces it | #96 |
+| 1.0.9 | 2026-12-17 | Process sized to the ask: light path for clear bugs, one verifier for small changes, nothing beyond the ask merges without a yes | #100 |
+| 1.0.10 | 2026-12-22 | Agreeing to a spec starts the build | #101 |
 
 ### What 1.0.7 changed, in short
 
