@@ -5,6 +5,18 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/),
 and this project adheres to [Semantic Versioning](https://semver.org/).
 
+## [1.0.10] - 2026-12-22
+
+**Once you agree to a spec, Writ builds it. Before, it stopped and waited for another command.** ([PR #101](https://github.com/sellke/writ/pull/101))
+
+### Fixed
+- **Agreeing to a spec starts the build.** `/writ-spec` now commits the agreed-on spec and goes straight into the build in the same turn. In a test on 2026-12-17, 1.0.9 got the spec agreed to and then ended with nothing built.
+
+### Changed
+- When Writ shows you a draft spec, it tells you that agreeing starts the build. To stop after the spec, say so, such as "just the spec" or "don't build yet".
+
+Checked with one before-and-after trial on a small project: the old skill stopped after the spec, the new one built it and reported on each criterion.
+
 ## [1.0.9] - 2026-12-17
 
 **Writ now costs less on clear bugs and small changes, holds anything you did not ask for until you say keep, and asks its questions in one place.** ([PR #100](https://github.com/sellke/writ/pull/100))
